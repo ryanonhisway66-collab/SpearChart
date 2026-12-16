@@ -1,0 +1,887 @@
+npm notice run spearchart@0.1.0 dev
+npm notice run next dev --port 3000
+   ▲ Next.js 15.5.31
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.2:3000
+
+ ✓ Starting...
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+ ✓ Ready in 2.2s
+ ○ Compiling / ...
+ ✓ Compiled / in 12.2s (657 modules)
+ GET / 200 in 13540ms
+ ✓ Compiled in 505ms (285 modules)
+ ✓ Compiled in 440ms (285 modules)
+ ✓ Compiled in 445ms (285 modules)
+ GET / 200 in 90ms
+ ○ Compiling /api/gis-proxy ...
+ ✓ Compiled /api/gis-proxy in 2.8s (677 modules)
+ GET / 200 in 548ms
+ ✓ Compiled in 410ms (286 modules)
+ GET / 200 in 294ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/?f=json 200 in 4396ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/?f=json 200 in 759ms
+ ✓ Compiled in 327ms (286 modules)
+ GET / 200 in 56ms
+ ✓ Compiled in 375ms (286 modules)
+ GET / 200 in 57ms
+ ✓ Compiled in 337ms (286 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 409ms (286 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 378ms (286 modules)
+ GET / 200 in 65ms
+ ✓ Compiled in 328ms (286 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 310ms (286 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 306ms (286 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 377ms (286 modules)
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ ✓ Compiled in 311ms (286 modules)
+ ✓ Compiled in 362ms (286 modules)
+ ✓ Compiled in 332ms (286 modules)
+ ✓ Compiled in 356ms (286 modules)
+ ✓ Compiled in 306ms (286 modules)
+ ✓ Compiled in 319ms (286 modules)
+ ✓ Compiled in 338ms (286 modules)
+ ✓ Compiled in 419ms (286 modules)
+ GET / 200 in 131ms
+ ✓ Compiled in 346ms (286 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 400ms (286 modules)
+ GET / 200 in 38ms
+ ✓ Compiled in 409ms (286 modules)
+ GET / 200 in 43ms
+ ✓ Compiled in 309ms (286 modules)
+ GET / 200 in 349ms
+ ✓ Compiled in 403ms (286 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 334ms (286 modules)
+ GET / 200 in 37ms
+ ✓ Compiled in 325ms (286 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 338ms (286 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 326ms (286 modules)
+ GET / 200 in 49ms
+ ✓ Compiled in 334ms (286 modules)
+ GET / 200 in 56ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%3Ff%3Djson 200 in 1045ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fexample.com%2F 403 in 16ms
+ ✓ Compiled in 365ms (286 modules)
+ GET / 200 in 41ms
+ ✓ Compiled in 313ms (286 modules)
+ GET / 200 in 57ms
+ ✓ Compiled in 339ms (286 modules)
+ GET / 200 in 44ms
+ ✓ Compiled in 514ms (286 modules)
+ GET / 200 in 63ms
+ ✓ Compiled in 373ms (286 modules)
+ GET / 200 in 40ms
+ ✓ Compiled in 328ms (286 modules)
+ GET / 200 in 45ms
+ ✓ Compiled in 317ms (286 modules)
+ GET / 200 in 45ms
+ ✓ Compiled in 330ms (286 modules)
+ GET / 200 in 55ms
+ ✓ Compiled in 339ms (286 modules)
+ GET / 200 in 54ms
+ ✓ Compiled in 303ms (286 modules)
+ GET / 200 in 39ms
+ ✓ Compiled in 361ms (286 modules)
+ GET / 200 in 49ms
+ ✓ Compiled in 323ms (286 modules)
+ GET / 200 in 58ms
+ ✓ Compiled in 338ms (286 modules)
+ GET / 200 in 51ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%3Ff%3Djson 200 in 856ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%3Ff%3Djson 200 in 312ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries%2FNSW_Marine_Protected_Areas%2FMapServer%3Ff%3Djson 200 in 966ms
+ ✓ Compiled in 340ms (286 modules)
+ GET / 200 in 58ms
+ ✓ Compiled in 337ms (286 modules)
+ GET / 200 in 44ms
+ ✓ Compiled in 320ms (286 modules)
+ GET / 200 in 45ms
+ ✓ Compiled in 318ms (286 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 289ms (286 modules)
+ GET / 200 in 49ms
+ ✓ Compiled in 319ms (286 modules)
+ GET / 200 in 37ms
+ ✓ Compiled in 291ms (286 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 319ms (286 modules)
+ GET / 200 in 41ms
+ ✓ Compiled in 292ms (286 modules)
+ GET / 200 in 38ms
+ GET / 200 in 71ms
+ ✓ Compiled in 346ms (286 modules)
+ ✓ Compiled in 332ms (286 modules)
+ GET / 200 in 56ms
+ ✓ Compiled in 344ms (286 modules)
+ GET / 200 in 44ms
+ ✓ Compiled in 325ms (286 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 353ms (286 modules)
+ GET / 200 in 41ms
+ ✓ Compiled in 315ms (286 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 301ms (286 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 282ms (286 modules)
+ GET / 200 in 38ms
+ ✓ Compiled in 335ms (286 modules)
+ GET / 200 in 43ms
+ ✓ Compiled in 301ms (286 modules)
+ GET / 200 in 38ms
+ ✓ Compiled in 347ms (286 modules)
+ GET / 200 in 51ms
+ ✓ Compiled in 314ms (286 modules)
+ GET / 200 in 60ms
+ ✓ Compiled in 310ms (286 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 301ms (286 modules)
+ GET / 200 in 40ms
+ ✓ Compiled in 297ms (286 modules)
+ GET / 200 in 44ms
+ ✓ Compiled in 319ms (286 modules)
+ GET / 200 in 53ms
+ ✓ Compiled in 343ms (286 modules)
+ GET / 200 in 43ms
+ ✓ Compiled in 308ms (286 modules)
+ GET / 200 in 43ms
+ ✓ Compiled in 336ms (286 modules)
+ GET / 200 in 62ms
+ ✓ Compiled in 309ms (286 modules)
+ GET / 200 in 51ms
+ ✓ Compiled in 331ms (286 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 291ms (286 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 360ms (286 modules)
+ GET / 200 in 35ms
+ ✓ Compiled in 285ms (286 modules)
+ GET / 200 in 35ms
+ ✓ Compiled in 360ms (286 modules)
+ GET / 200 in 38ms
+ ✓ Compiled in 332ms (286 modules)
+ GET / 200 in 61ms
+ ✓ Compiled in 316ms (286 modules)
+ GET / 200 in 56ms
+ ✓ Compiled in 321ms (286 modules)
+ GET / 200 in 53ms
+ ✓ Compiled in 348ms (286 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 301ms (286 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 325ms (286 modules)
+ GET / 200 in 39ms
+ ✓ Compiled in 312ms (286 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 341ms (286 modules)
+ GET / 200 in 39ms
+ ✓ Compiled in 302ms (286 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 311ms (286 modules)
+ GET / 200 in 55ms
+ ✓ Compiled in 603ms (286 modules)
+ GET / 200 in 91ms
+ ✓ Compiled in 365ms (286 modules)
+ GET / 200 in 43ms
+ ✓ Compiled in 394ms (286 modules)
+ GET / 200 in 44ms
+ ✓ Compiled in 320ms (286 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 364ms (286 modules)
+ GET / 200 in 52ms
+ ✓ Compiled in 306ms (286 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 349ms (286 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 329ms (286 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 352ms (286 modules)
+ GET / 200 in 45ms
+ ✓ Compiled in 316ms (286 modules)
+ GET / 200 in 45ms
+ ✓ Compiled in 358ms (286 modules)
+ GET / 200 in 44ms
+ ✓ Compiled in 306ms (286 modules)
+ GET / 200 in 55ms
+ ✓ Compiled in 362ms (286 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 372ms (286 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 310ms (286 modules)
+ GET / 200 in 56ms
+ ✓ Compiled in 305ms (286 modules)
+ GET / 200 in 40ms
+ ✓ Compiled in 330ms (286 modules)
+ GET / 200 in 54ms
+ ✓ Compiled in 299ms (286 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 345ms (286 modules)
+ GET / 200 in 55ms
+ ✓ Compiled in 301ms (286 modules)
+ GET / 200 in 53ms
+ ✓ Compiled in 319ms (286 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 285ms (286 modules)
+ GET / 200 in 41ms
+ ✓ Compiled in 349ms (286 modules)
+ GET / 200 in 37ms
+ ✓ Compiled in 335ms (286 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 304ms (286 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 285ms (286 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 347ms (286 modules)
+ GET / 200 in 53ms
+ ✓ Compiled in 320ms (286 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 329ms (286 modules)
+ GET / 200 in 58ms
+ ✓ Compiled in 329ms (286 modules)
+ GET / 200 in 52ms
+ ✓ Compiled in 354ms (286 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 294ms (286 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 324ms (286 modules)
+ GET / 200 in 45ms
+ ✓ Compiled in 289ms (286 modules)
+ GET / 200 in 45ms
+ ✓ Compiled in 372ms (286 modules)
+ GET / 200 in 51ms
+ ✓ Compiled in 326ms (286 modules)
+ GET / 200 in 49ms
+ ✓ Compiled in 362ms (286 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 308ms (286 modules)
+ GET / 200 in 44ms
+ ✓ Compiled in 324ms (286 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 291ms (286 modules)
+ GET / 200 in 41ms
+ ✓ Compiled in 353ms (286 modules)
+ GET / 200 in 54ms
+ ✓ Compiled in 377ms (286 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 367ms (286 modules)
+ GET / 200 in 40ms
+ ✓ Compiled in 321ms (286 modules)
+ GET / 200 in 40ms
+ ✓ Compiled in 314ms (286 modules)
+ GET / 200 in 69ms
+ ✓ Compiled in 314ms (286 modules)
+ GET / 200 in 43ms
+ ✓ Compiled in 311ms (286 modules)
+ GET / 200 in 39ms
+ ✓ Compiled in 311ms (286 modules)
+ GET / 200 in 39ms
+ ✓ Compiled in 342ms (286 modules)
+ GET / 200 in 44ms
+ ✓ Compiled in 591ms (286 modules)
+ GET / 200 in 104ms
+ ✓ Compiled in 414ms (286 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 352ms (286 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 359ms (286 modules)
+ GET / 200 in 70ms
+ ✓ Compiled in 366ms (286 modules)
+ GET / 200 in 45ms
+ ✓ Compiled in 336ms (286 modules)
+ GET / 200 in 49ms
+ ✓ Compiled in 367ms (286 modules)
+ GET / 200 in 43ms
+ ✓ Compiled in 323ms (286 modules)
+ GET / 200 in 54ms
+ ✓ Compiled in 380ms (286 modules)
+ GET / 200 in 102ms
+ ✓ Compiled in 364ms (286 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 364ms (286 modules)
+ GET / 200 in 40ms
+ ✓ Compiled in 409ms (286 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 330ms (286 modules)
+ GET / 200 in 45ms
+ ✓ Compiled in 315ms (286 modules)
+ GET / 200 in 41ms
+ ✓ Compiled in 354ms (286 modules)
+ GET / 200 in 44ms
+ ✓ Compiled in 410ms (286 modules)
+ GET / 200 in 116ms
+ ✓ Compiled in 369ms (286 modules)
+ GET / 200 in 49ms
+ ✓ Compiled in 360ms (286 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 388ms (286 modules)
+ GET / 200 in 54ms
+ ✓ Compiled in 391ms (286 modules)
+ GET / 200 in 41ms
+ ✓ Compiled in 320ms (286 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 337ms (286 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 343ms (286 modules)
+ GET / 200 in 53ms
+ ✓ Compiled in 378ms (286 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 358ms (286 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 390ms (286 modules)
+ GET / 200 in 58ms
+ ✓ Compiled in 366ms (286 modules)
+ GET / 200 in 66ms
+ ✓ Compiled in 358ms (286 modules)
+ GET / 200 in 49ms
+ ✓ Compiled in 326ms (286 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 352ms (286 modules)
+ GET / 200 in 58ms
+ ✓ Compiled in 358ms (286 modules)
+ GET / 200 in 39ms
+ ✓ Compiled in 352ms (286 modules)
+ GET / 200 in 103ms
+ ✓ Compiled in 1855ms (658 modules)
+ GET / 200 in 301ms
+ ✓ Compiled /api/gis-proxy in 318ms (391 modules)
+ GET /api/gis-proxy?https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Marine/NSW_seabed_reef_extent/MapServer/?f=json 200 in 1419ms
+ ✓ Compiled in 457ms (286 modules)
+ GET /api/gis-proxy?https://spatial.industry.nsw.gov.au/arcgis/rest/services/Fisheries_Portal/NSW_Marine_Protected_Areas/MapServer/?f=json 200 in 1678ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/?f=json 200 in 1651ms
+ GET / 200 in 142ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4921/7539 400 in 228ms
+ GET /api/gis-proxy?https://spatial.industry.nsw.gov.au/arcgis/rest/services/Fisheries_Portal/NSW_Marine_Protected_Areas/MapServer/export?bbox=16824286.766251147%2C-4022670.5968210422%2C16848746.615302406%2C-4036276.3878558027&size=1280%2C712&dpi=96&format=png32&transparent=true&bboxSR=3857&imageSR=3857&layers=show%3A0&proxy=%2Fapi%2Fgis-proxy&f=image 200 in 2174ms
+ GET /api/gis-proxy?https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Marine/NSW_Bathymetry/MapServer/?f=json 200 in 2177ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4919/7535 400 in 236ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4921/7540 400 in 616ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4919/7538 400 in 216ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4921/7536 400 in 225ms
+ GET /api/gis-proxy?https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Marine/NSW_seabed_reef_extent/MapServer/export?bbox=16824286.766251147%2C-4022670.5968210422%2C16848746.615302406%2C-4036276.3878558027&size=1280%2C712&dpi=96&format=png32&transparent=true&bboxSR=3857&imageSR=3857&layers=show%3A1&proxy=%2Fapi%2Fgis-proxy&f=image 200 in 1198ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4919/7540 400 in 230ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4918/7537 400 in 638ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4918/7535 400 in 636ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4921/7535 400 in 239ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4918/7538 400 in 224ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4920/7537 400 in 232ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4920/7539 400 in 215ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4920/7538 400 in 226ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4920/7540 400 in 215ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4921/7538 400 in 220ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4918/7540 400 in 625ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4918/7539 400 in 231ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4919/7537 400 in 231ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4918/7536 400 in 221ms
+ GET /api/gis-proxy?https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Marine/NSW_Bathymetry/MapServer/export?bbox=16824286.766251147%2C-4022670.5968210422%2C16848746.615302406%2C-4036276.3878558027&size=1280%2C712&dpi=96&format=png32&transparent=true&bboxSR=3857&imageSR=3857&layers=show%3A0&proxy=%2Fapi%2Fgis-proxy&f=image 200 in 3652ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4920/7535 400 in 445ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4920/7536 400 in 406ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4921/7537 400 in 404ms
+ ⨯ SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  page: '/api/gis-proxy'
+}
+ ⨯ SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>) {
+  page: '/api/gis-proxy'
+}
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 5.9s (1034 modules)
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4919/7536 500 in 6821ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4919/7539 500 in 6833ms
+ ✓ Compiled in 881ms (439 modules)
+ ✓ Compiled in 1546ms (439 modules)
+ ✓ Compiled in 444ms (439 modules)
+ ✓ Compiled in 412ms (439 modules)
+ ✓ Compiled in 377ms (439 modules)
+ ✓ Compiled in 380ms (439 modules)
+ ✓ Compiled in 353ms (439 modules)
+ ✓ Compiled in 345ms (439 modules)
+ ✓ Compiled in 340ms (439 modules)
+ GET / 200 in 375ms
+ ✓ Compiled in 494ms (439 modules)
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4919/7536 400 in 997ms
+ ✓ Compiled in 386ms (439 modules)
+ GET / 200 in 47ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/13/4919/7539 400 in 1194ms
+ ✓ Compiled in 382ms (439 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 330ms (439 modules)
+ GET / 200 in 44ms
+ ✓ Compiled in 389ms (439 modules)
+ GET / 200 in 72ms
+ ✓ Compiled in 412ms (439 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 355ms (439 modules)
+ GET / 200 in 63ms
+ ✓ Compiled in 368ms (439 modules)
+ GET / 200 in 51ms
+ ✓ Compiled in 338ms (439 modules)
+ GET / 200 in 49ms
+ ✓ Compiled in 324ms (439 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 311ms (439 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 352ms (439 modules)
+ GET / 200 in 129ms
+ ✓ Compiled in 418ms (439 modules)
+ GET / 200 in 43ms
+ ✓ Compiled in 394ms (439 modules)
+ GET / 200 in 62ms
+ ✓ Compiled in 379ms (439 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 420ms (439 modules)
+ GET / 200 in 64ms
+ ✓ Compiled in 364ms (439 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 350ms (439 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 766ms (439 modules)
+ GET / 200 in 481ms
+ ✓ Compiled in 433ms (439 modules)
+ GET / 200 in 56ms
+ ✓ Compiled in 420ms (438 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 357ms (438 modules)
+ GET / 200 in 56ms
+ ✓ Compiled in 340ms (438 modules)
+ GET / 200 in 60ms
+ ✓ Compiled in 380ms (438 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 360ms (438 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 378ms (438 modules)
+ GET / 200 in 49ms
+ ✓ Compiled in 365ms (438 modules)
+ GET / 200 in 41ms
+ ✓ Compiled in 352ms (438 modules)
+ GET / 200 in 49ms
+ ✓ Compiled in 319ms (438 modules)
+ GET / 200 in 53ms
+ ✓ Compiled in 348ms (438 modules)
+ GET / 200 in 52ms
+ ✓ Compiled in 487ms (438 modules)
+ GET / 200 in 121ms
+ ✓ Compiled in 389ms (438 modules)
+ GET / 200 in 49ms
+ ✓ Compiled in 367ms (438 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 364ms (438 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 368ms (438 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 335ms (438 modules)
+ GET / 200 in 40ms
+ ✓ Compiled in 691ms (914 modules)
+ GET / 200 in 335ms
+ ✓ Compiled in 405ms (438 modules)
+ GET / 200 in 45ms
+ ✓ Compiled in 350ms (438 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 330ms (438 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 367ms (438 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 447ms (438 modules)
+ ✓ Compiled in 456ms (438 modules)
+ GET / 200 in 480ms
+ GET / 200 in 88ms
+ ✓ Compiled in 476ms (438 modules)
+ GET / 200 in 38ms
+ ✓ Compiled in 349ms (438 modules)
+ GET / 200 in 52ms
+ ✓ Compiled in 342ms (438 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 339ms (438 modules)
+ GET / 200 in 57ms
+ GET / 200 in 248ms
+ ✓ Compiled in 492ms (438 modules)
+ ✓ Compiled in 591ms (438 modules)
+ GET / 200 in 575ms
+ GET / 200 in 49ms
+ ○ Compiling /api/gis-proxy ...
+ ✓ Compiled /api/gis-proxy in 1692ms (938 modules)
+ ✓ Compiled in 12ms (496 modules)
+ ✓ Compiled in 340ms (920 modules)
+ GET / 200 in 1059ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4919%2F7537 200 in 3940ms
+ GET /api/gis-proxy 400 in 12ms
+ ✓ Compiled in 430ms (442 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 373ms (442 modules)
+ GET / 200 in 55ms
+ ✓ Compiled in 468ms (442 modules)
+ GET / 200 in 54ms
+ ✓ Compiled in 2.1s (938 modules)
+ GET / 200 in 358ms
+ ✓ Compiled in 447ms (442 modules)
+ ✓ Compiled in 540ms (442 modules)
+ GET / 200 in 548ms
+ GET / 200 in 66ms
+ ✓ Compiled in 358ms (442 modules)
+ GET / 200 in 55ms
+ GET / 200 in 209ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4919%2F7538 200 in 927ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4918%2F7537 200 in 939ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4920%2F7538 200 in 1006ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4919%2F7535 200 in 1006ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4920%2F7537 200 in 1015ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4921%2F7537 200 in 270ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4921%2F7536 200 in 272ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4920%2F7539 200 in 276ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4918%2F7539 200 in 296ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4919%2F7536 200 in 1378ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4918%2F7536 200 in 403ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4920%2F7536 200 in 278ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4921%2F7538 200 in 478ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4919%2F7539 200 in 483ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4919%2F7540 200 in 286ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4918%2F7538 200 in 425ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4921%2F7539 200 in 387ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4920%2F7535 200 in 255ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4920%2F7540 200 in 300ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4918%2F7535 200 in 299ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4918%2F7540 200 in 296ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4921%2F7540 200 in 259ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmaps.six.nsw.gov.au%2Farcgis%2Frest%2Fservices%2Fpublic%2FNSW_Imagery%2FMapServer%2Ftile%2F13%2F4921%2F7535 200 in 320ms
+ ✓ Compiled in 361ms (438 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 373ms (438 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 358ms (438 modules)
+ GET / 200 in 39ms
+ ✓ Compiled in 516ms (438 modules)
+ GET / 200 in 52ms
+ ✓ Compiled in 414ms (438 modules)
+ GET / 200 in 39ms
+ ✓ Compiled in 399ms (438 modules)
+ GET / 200 in 40ms
+ ✓ Compiled in 589ms (438 modules)
+ GET / 200 in 165ms
+ ✓ Compiled in 395ms (438 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 480ms (438 modules)
+ GET / 200 in 64ms
+ ✓ Compiled in 411ms (438 modules)
+ GET / 200 in 67ms
+ ✓ Compiled in 416ms (438 modules)
+ GET / 200 in 50ms
+ ✓ Compiled in 465ms (438 modules)
+ GET / 200 in 98ms
+ ✓ Compiled in 509ms (438 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 4.5s (914 modules)
+ GET / 200 in 282ms
+ ✓ Compiled in 689ms (438 modules)
+ GET / 200 in 177ms
+ ✓ Compiled in 529ms (438 modules)
+ GET / 200 in 44ms
+ ✓ Compiled in 2.2s (952 modules)
+ GET / 200 in 182ms
+ ✓ Compiled /api/gis-proxy in 333ms (514 modules)
+ GET /api/gis-proxy?https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Marine/NSW_seabed_reef_extent/MapServer/?f=json 200 in 1066ms
+ GET /api/gis-proxy?https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Marine/NSW_Bathymetry/MapServer/?f=json 200 in 1077ms
+ GET /api/gis-proxy?https://spatial.industry.nsw.gov.au/arcgis/rest/services/Fisheries_Portal/NSW_Marine_Protected_Areas/MapServer/?f=json 200 in 1370ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/?f=json 200 in 1405ms
+ ✓ Compiled in 514ms (457 modules)
+ GET / 200 in 130ms
+ ✓ Compiled in 366ms (457 modules)
+ GET / 200 in 50ms
+ GET / 200 in 243ms
+ ✓ Compiled in 598ms (457 modules)
+ GET / 200 in 60ms
+ ✓ Compiled in 454ms (457 modules)
+ GET / 200 in 54ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Flegend%3Ff%3Dpjson 200 in 47ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Flegend%3Ff%3Dpjson 200 in 625ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Flegend%3Ff%3Dpjson 200 in 616ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Flegend%3Ff%3Dpjson 200 in 58ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Flegend%3Ff%3Dpjson 200 in 814ms
+ ✓ Compiled in 485ms (457 modules)
+ ✓ Compiled in 464ms (457 modules)
+ GET / 200 in 455ms
+ GET / 200 in 41ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fgeoserver.imas.utas.edu.au%2Fgeoserver%2Fseamap%2Fwms%3Fservice%3DWMS%26version%3D1.1.1%26request%3DGetLegendGraphic%26format%3Dimage%252Fpng%26transparent%3Dtrue%26layer%3Dseamap%253ASeamapAus_National_Benthic_Habitat_Layer 200 in 1104ms
+ ✓ Compiled in 421ms (457 modules)
+ GET / 200 in 67ms
+ ✓ Compiled in 531ms (457 modules)
+ GET / 200 in 75ms
+ ✓ Compiled in 443ms (457 modules)
+ ✓ Compiled in 440ms (457 modules)
+ GET / 200 in 449ms
+ GET / 200 in 48ms
+ GET / 200 in 78ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fidentify%3Fgeometry%3D151.23796463012698%252C-34.00656585534624%26geometryType%3DesriGeometryPoint%26sr%3D4326%26layers%3Dall%253A0%26tolerance%3D3%26mapExtent%3D151.227964630127%252C-34.016565855346236%252C151.24796463012697%252C-33.99656585534624%26imageDisplay%3D800%252C600%252C96%26returnGeometry%3Dfalse%26f%3Djson 200 in 932ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fidentify%3Fgeometry%3D151.23796463012698%252C-34.00656585534624%26geometryType%3DesriGeometryPoint%26sr%3D4326%26layers%3Dall%253A0%26tolerance%3D4%26mapExtent%3D151.222964630127%252C-34.02156585534624%252C151.25296463012697%252C-33.99156585534624%26imageDisplay%3D800%252C600%252C96%26returnGeometry%3Dfalse%26f%3Djson 200 in 1137ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fidentify%3Fgeometry%3D151.23796463012698%252C-34.00656585534624%26geometryType%3DesriGeometryPoint%26sr%3D4326%26layers%3Dall%253A1%26tolerance%3D4%26mapExtent%3D151.222964630127%252C-34.02156585534624%252C151.25296463012697%252C-33.99156585534624%26imageDisplay%3D800%252C600%252C96%26returnGeometry%3Dfalse%26f%3Djson 200 in 1189ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fgeoserver.imas.utas.edu.au%2Fgeoserver%2Fseamap%2Fwms%3Fservice%3DWMS%26version%3D1.1.1%26request%3DGetFeatureInfo%26layers%3Dseamap%253ASeamapAus_National_Benthic_Habitat_Layer%26query_layers%3Dseamap%253ASeamapAus_National_Benthic_Habitat_Layer%26styles%3D%26bbox%3D151.227964630127%252C-34.016565855346236%252C151.24796463012697%252C-33.99656585534624%26width%3D101%26height%3D101%26srs%3DEPSG%253A4326%26format%3Dimage%252Fpng%26info_format%3Dapplication%252Fjson%26x%3D50%26y%3D50%26feature_count%3D5 200 in 3553ms
+ ✓ Compiled in 536ms (457 modules)
+ GET / 200 in 638ms
+ ✓ Compiled in 638ms (457 modules)
+ GET / 200 in 43ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fidentify%3Fgeometry%3D151.24946594238284%252C-34.001015867536985%26geometryType%3DesriGeometryPoint%26sr%3D4326%26layers%3Dall%253A1%26tolerance%3D4%26mapExtent%3D151.23446594238285%252C-34.016015867536986%252C151.26446594238283%252C-33.986015867536985%26imageDisplay%3D800%252C600%252C96%26returnGeometry%3Dfalse%26f%3Djson 200 in 1162ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fidentify%3Fgeometry%3D151.24946594238284%252C-34.001015867536985%26geometryType%3DesriGeometryPoint%26sr%3D4326%26layers%3Dall%253A0%26tolerance%3D4%26mapExtent%3D151.23446594238285%252C-34.016015867536986%252C151.26446594238283%252C-33.986015867536985%26imageDisplay%3D800%252C600%252C96%26returnGeometry%3Dfalse%26f%3Djson 200 in 1182ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fidentify%3Fgeometry%3D151.24946594238284%252C-34.001015867536985%26geometryType%3DesriGeometryPoint%26sr%3D4326%26layers%3Dall%253A0%26tolerance%3D3%26mapExtent%3D151.23946594238285%252C-34.01101586753698%252C151.25946594238283%252C-33.99101586753699%26imageDisplay%3D800%252C600%252C96%26returnGeometry%3Dfalse%26f%3Djson 200 in 1553ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fgeoserver.imas.utas.edu.au%2Fgeoserver%2Fseamap%2Fwms%3Fservice%3DWMS%26version%3D1.1.1%26request%3DGetFeatureInfo%26layers%3Dseamap%253ASeamapAus_National_Benthic_Habitat_Layer%26query_layers%3Dseamap%253ASeamapAus_National_Benthic_Habitat_Layer%26styles%3D%26bbox%3D151.23946594238285%252C-34.01101586753698%252C151.25946594238283%252C-33.99101586753699%26width%3D101%26height%3D101%26srs%3DEPSG%253A4326%26format%3Dimage%252Fpng%26info_format%3Dapplication%252Fjson%26x%3D50%26y%3D50%26feature_count%3D5 200 in 3369ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fidentify%3Fgeometry%3D151.24877929687503%252C-34.0015851137466%26geometryType%3DesriGeometryPoint%26sr%3D4326%26layers%3Dall%253A1%26tolerance%3D4%26mapExtent%3D151.23377929687504%252C-34.0165851137466%252C151.26377929687501%252C-33.9865851137466%26imageDisplay%3D800%252C600%252C96%26returnGeometry%3Dfalse%26f%3Djson 200 in 741ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fidentify%3Fgeometry%3D151.24877929687503%252C-34.0015851137466%26geometryType%3DesriGeometryPoint%26sr%3D4326%26layers%3Dall%253A0%26tolerance%3D4%26mapExtent%3D151.23377929687504%252C-34.0165851137466%252C151.26377929687501%252C-33.9865851137466%26imageDisplay%3D800%252C600%252C96%26returnGeometry%3Dfalse%26f%3Djson 200 in 814ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fidentify%3Fgeometry%3D151.24877929687503%252C-34.0015851137466%26geometryType%3DesriGeometryPoint%26sr%3D4326%26layers%3Dall%253A0%26tolerance%3D3%26mapExtent%3D151.23877929687504%252C-34.0115851137466%252C151.25877929687502%252C-33.9915851137466%26imageDisplay%3D800%252C600%252C96%26returnGeometry%3Dfalse%26f%3Djson 200 in 847ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fgeoserver.imas.utas.edu.au%2Fgeoserver%2Fseamap%2Fwms%3Fservice%3DWMS%26version%3D1.1.1%26request%3DGetFeatureInfo%26layers%3Dseamap%253ASeamapAus_National_Benthic_Habitat_Layer%26query_layers%3Dseamap%253ASeamapAus_National_Benthic_Habitat_Layer%26styles%3D%26bbox%3D151.23877929687504%252C-34.0115851137466%252C151.25877929687502%252C-33.9915851137466%26width%3D101%26height%3D101%26srs%3DEPSG%253A4326%26format%3Dimage%252Fpng%26info_format%3Dapplication%252Fjson%26x%3D50%26y%3D50%26feature_count%3D5 200 in 1409ms
+ ✓ Compiled in 515ms (457 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 574ms (457 modules)
+ GET / 200 in 48ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fidentify%3Fgeometry%3D151.24809265136722%252C-34.00243897590801%26geometryType%3DesriGeometryPoint%26sr%3D4326%26layers%3Dall%253A1%26tolerance%3D4%26mapExtent%3D151.23309265136723%252C-34.01743897590801%252C151.2630926513672%252C-33.987438975908006%26imageDisplay%3D800%252C600%252C96%26returnGeometry%3Dfalse%26f%3Djson 200 in 814ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fidentify%3Fgeometry%3D151.24809265136722%252C-34.00243897590801%26geometryType%3DesriGeometryPoint%26sr%3D4326%26layers%3Dall%253A0%26tolerance%3D3%26mapExtent%3D151.23809265136723%252C-34.012438975908005%252C151.2580926513672%252C-33.99243897590801%26imageDisplay%3D800%252C600%252C96%26returnGeometry%3Dfalse%26f%3Djson 200 in 880ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fidentify%3Fgeometry%3D151.24809265136722%252C-34.00243897590801%26geometryType%3DesriGeometryPoint%26sr%3D4326%26layers%3Dall%253A0%26tolerance%3D4%26mapExtent%3D151.23309265136723%252C-34.01743897590801%252C151.2630926513672%252C-33.987438975908006%26imageDisplay%3D800%252C600%252C96%26returnGeometry%3Dfalse%26f%3Djson 200 in 1242ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fgeoserver.imas.utas.edu.au%2Fgeoserver%2Fseamap%2Fwms%3Fservice%3DWMS%26version%3D1.1.1%26request%3DGetFeatureInfo%26layers%3Dseamap%253ASeamapAus_National_Benthic_Habitat_Layer%26query_layers%3Dseamap%253ASeamapAus_National_Benthic_Habitat_Layer%26styles%3D%26bbox%3D151.23809265136723%252C-34.012438975908005%252C151.2580926513672%252C-33.99243897590801%26width%3D101%26height%3D101%26srs%3DEPSG%253A4326%26format%3Dimage%252Fpng%26info_format%3Dapplication%252Fjson%26x%3D50%26y%3D50%26feature_count%3D5 200 in 3577ms
+ ✓ Compiled in 427ms (457 modules)
+ GET / 200 in 71ms
+ ✓ Compiled in 366ms (457 modules)
+ GET / 200 in 32ms
+ ✓ Compiled in 415ms (457 modules)
+ GET / 200 in 55ms
+ ✓ Compiled in 477ms (457 modules)
+ GET / 200 in 58ms
+ ✓ Compiled in 1922ms (952 modules)
+ GET / 200 in 276ms
+ ✓ Compiled in 1176ms (457 modules)
+ GET / 200 in 98ms
+ ✓ Compiled in 427ms (457 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 683ms (457 modules)
+ ✓ Compiled in 732ms (457 modules)
+ GET / 200 in 718ms
+ ✓ Compiled in 740ms (457 modules)
+ GET / 200 in 753ms
+ ✓ Compiled in 575ms (457 modules)
+ GET / 200 in 546ms
+ GET / 200 in 58ms
+ ✓ Compiled in 1699ms (952 modules)
+ GET / 200 in 179ms
+ ✓ Compiled in 453ms (457 modules)
+ GET / 200 in 46ms
+ ✓ Compiled in 445ms (457 modules)
+ GET / 200 in 58ms
+ ✓ Compiled in 426ms (457 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 490ms (457 modules)
+ GET / 200 in 57ms
+ ✓ Compiled in 610ms (457 modules)
+ GET / 200 in 70ms
+ ✓ Compiled in 577ms (457 modules)
+ GET / 200 in 47ms
+ ✓ Compiled in 662ms (457 modules)
+ GET / 200 in 81ms
+ ✓ Compiled in 678ms (457 modules)
+ GET / 200 in 67ms
+ ✓ Compiled in 4.5s (952 modules)
+ GET / 200 in 189ms
+ ✓ Compiled in 4.5s (1006 modules)
+ GET / 200 in 147ms
+ ○ Compiling /api/gis-proxy ...
+ ✓ Compiled /api/gis-proxy in 850ms (541 modules)
+ GET /api/gis-proxy?https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Marine/NSW_seabed_reef_extent/MapServer/?f=json 200 in 1589ms
+ GET /api/gis-proxy?https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Marine/NSW_Bathymetry/MapServer/?f=json 200 in 1603ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/?f=json 200 in 1851ms
+ GET /api/gis-proxy?https://spatial.industry.nsw.gov.au/arcgis/rest/services/Fisheries_Portal/NSW_Marine_Protected_Areas/MapServer/?f=json 200 in 2185ms
+ ✓ Compiled in 629ms (484 modules)
+ GET / 200 in 197ms
+ ✓ Compiled in 448ms (484 modules)
+ GET / 200 in 63ms
+ GET / 200 in 256ms
+ ✓ Compiled in 552ms (484 modules)
+ GET / 200 in 72ms
+ GET / 200 in 97ms
+ ✓ Compiled in 529ms (484 modules)
+ ✓ Compiled in 507ms (484 modules)
+ GET / 200 in 497ms
+ GET / 200 in 39ms
+ GET / 200 in 82ms
+ ✓ Compiled in 1281ms (484 modules)
+ ✓ Compiled in 602ms (484 modules)
+ GET / 200 in 588ms
+ GET / 200 in 40ms
+ ✓ Compiled in 468ms (484 modules)
+ GET / 200 in 65ms
+ ✓ Compiled in 628ms (484 modules)
+ GET / 200 in 149ms
+ ✓ Compiled in 527ms (484 modules)
+ GET / 200 in 65ms
+ ✓ Compiled in 447ms (484 modules)
+ GET / 200 in 458ms
+ ✓ Compiled in 457ms (484 modules)
+ GET / 200 in 50ms
+ GET / 200 in 101ms
+ ✓ Compiled in 651ms (484 modules)
+ GET / 200 in 48ms
+ ✓ Compiled in 530ms (484 modules)
+ GET / 200 in 42ms
+ ✓ Compiled in 657ms (484 modules)
+ ✓ Compiled in 860ms (484 modules)
+ GET / 200 in 912ms
+ GET / 200 in 56ms
+ ✓ Compiled in 469ms (484 modules)
+ GET / 200 in 54ms
+ ✓ Compiled in 462ms (484 modules)
+ GET / 200 in 68ms
+ ✓ Compiled in 3.1s (1009 modules)
+ GET / 200 in 337ms
+ ✓ Compiled /api/gis-proxy in 320ms (543 modules)
+ GET / 200 in 960ms
+ GET /api/gis-proxy?https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Marine/NSW_seabed_reef_extent/MapServer/?f=json 200 in 1496ms
+ GET /api/gis-proxy?https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Marine/NSW_Bathymetry/MapServer/?f=json 200 in 1510ms
+ GET /api/gis-proxy?https://spatial.industry.nsw.gov.au/arcgis/rest/services/Fisheries_Portal/NSW_Marine_Protected_Areas/MapServer/?f=json 200 in 1747ms
+ GET /api/gis-proxy?https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/?f=json 200 in 1717ms
+ ✓ Compiled in 2.4s (1028 modules)
+ GET / 200 in 176ms
+ ✓ Compiled in 618ms (485 modules)
+ GET / 200 in 236ms
+ ✓ Compiled in 1737ms (1009 modules)
+ GET / 200 in 304ms
+ ✓ Compiled in 908ms (1009 modules)
+ GET / 200 in 150ms
+ ✓ Compiled in 708ms (1009 modules)
+ GET / 200 in 122ms
+ ✓ Compiled in 1735ms (1013 modules)
+ GET / 200 in 131ms
+ ✓ Compiled in 7.6s (1025 modules)
+ GET / 200 in 535ms
+ ✓ Compiled in 1284ms (493 modules)
+ GET / 200 in 138ms
+ ✓ Compiled in 487ms (493 modules)
+ GET / 200 in 56ms
+ GET / 200 in 315ms
+ ○ Compiling /api/gis-proxy ...
+ ✓ Compiled /api/gis-proxy in 947ms (551 modules)
+ GET /api/gis-proxy?https://spatial.industry.nsw.gov.au/arcgis/rest/services/Fisheries_Portal/NSW_Marine_Protected_Areas/MapServer/export?bbox=16832790.385647874%2C-4021409.3858543355%2C16840242.995905682%2C-4037537.598822509&size=390%2C844&dpi=96&format=png32&transparent=true&bboxSR=3857&imageSR=3857&layers=show%3A0&proxy=%2Fapi%2Fgis-proxy&f=image 200 in 852ms
+ GET /api/gis-proxy?https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Marine/NSW_seabed_reef_extent/MapServer/export?bbox=16832790.385647874%2C-4021409.3858543355%2C16840242.995905682%2C-4037537.598822509&size=390%2C844&dpi=96&format=png32&transparent=true&bboxSR=3857&imageSR=3857&layers=show%3A1&proxy=%2Fapi%2Fgis-proxy&f=image 200 in 1103ms
+ GET /api/gis-proxy?https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Marine/NSW_Bathymetry/MapServer/export?bbox=16832790.385647874%2C-4021409.3858543355%2C16840242.995905682%2C-4037537.598822509&size=390%2C844&dpi=96&format=png32&transparent=true&bboxSR=3857&imageSR=3857&layers=show%3A0&proxy=%2Fapi%2Fgis-proxy&f=image 200 in 2162ms
+ ✓ Compiled in 522ms (493 modules)
+ GET / 200 in 131ms
+ ✓ Compiled in 425ms (493 modules)
+ GET / 200 in 56ms
+ ✓ Compiled in 494ms (493 modules)
+ GET / 200 in 56ms
+ ✓ Compiled in 461ms (493 modules)
+ GET / 200 in 67ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16833268.117%252C-4026091.154%252C16838160.087%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1219ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16828376.147%252C-4035875.093%252C16833268.117%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1491ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16833268.117%252C-4030983.124%252C16838160.087%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1904ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16828376.147%252C-4040767.063%252C16833268.117%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1968ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16828376.147%252C-4030983.124%252C16833268.117%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 2492ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16828376.147%252C-4026091.154%252C16833268.117%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 2515ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16838160.087%252C-4026091.154%252C16843052.057%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 875ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16833268.117%252C-4035875.093%252C16838160.087%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1863ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16828376.147%252C-4026091.154%252C16833268.117%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 432ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16838160.087%252C-4030983.124%252C16843052.057%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1420ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16833268.117%252C-4040767.063%252C16838160.087%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1902ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16828376.147%252C-4030983.124%252C16833268.117%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 327ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16828376.147%252C-4035875.093%252C16833268.117%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 421ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16833268.117%252C-4026091.154%252C16838160.087%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 639ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16838160.087%252C-4040767.063%252C16843052.057%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1641ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16838160.087%252C-4035875.093%252C16843052.057%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1728ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16833268.117%252C-4030983.124%252C16838160.087%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 1114ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16833268.117%252C-4035875.093%252C16838160.087%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 1098ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16838160.087%252C-4026091.154%252C16843052.057%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 719ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16838160.087%252C-4035875.093%252C16843052.057%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 516ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16838160.087%252C-4040767.063%252C16843052.057%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 419ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16828376.147%252C-4026091.154%252C16833268.117%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1248ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16828376.147%252C-4035875.093%252C16833268.117%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1155ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16828376.147%252C-4040767.063%252C16833268.117%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 408ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16833268.117%252C-4026091.154%252C16838160.087%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 409ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16833268.117%252C-4030983.124%252C16838160.087%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 412ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16833268.117%252C-4035875.093%252C16838160.087%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 412ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16833268.117%252C-4040767.063%252C16838160.087%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 412ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16838160.087%252C-4026091.154%252C16843052.057%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 409ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16838160.087%252C-4030983.124%252C16843052.057%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 410ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16838160.087%252C-4035875.093%252C16843052.057%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 411ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16838160.087%252C-4040767.063%252C16843052.057%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 425ms
+ GET /api/gis-proxy?url=https%3A%2F%2Ftiles.openseamap.org%2Fseamark%2F13%2F7536%2F4918.png 200 in 760ms
+ GET /api/gis-proxy?url=https%3A%2F%2Ftiles.openseamap.org%2Fseamark%2F13%2F7536%2F4919.png 200 in 505ms
+ GET /api/gis-proxy?url=https%3A%2F%2Ftiles.openseamap.org%2Fseamark%2F13%2F7536%2F4920.png 200 in 134ms
+ GET /api/gis-proxy?url=https%3A%2F%2Ftiles.openseamap.org%2Fseamark%2F13%2F7536%2F4921.png 200 in 129ms
+ GET /api/gis-proxy?url=https%3A%2F%2Ftiles.openseamap.org%2Fseamark%2F13%2F7537%2F4918.png 200 in 127ms
+ GET /api/gis-proxy?url=https%3A%2F%2Ftiles.openseamap.org%2Fseamark%2F13%2F7537%2F4919.png 200 in 130ms
+ GET /api/gis-proxy?url=https%3A%2F%2Ftiles.openseamap.org%2Fseamark%2F13%2F7537%2F4920.png 200 in 129ms
+ GET /api/gis-proxy?url=https%3A%2F%2Ftiles.openseamap.org%2Fseamark%2F13%2F7537%2F4921.png 200 in 144ms
+ GET /api/gis-proxy?url=https%3A%2F%2Ftiles.openseamap.org%2Fseamark%2F13%2F7538%2F4918.png 200 in 132ms
+ GET /api/gis-proxy?url=https%3A%2F%2Ftiles.openseamap.org%2Fseamark%2F13%2F7538%2F4920.png 200 in 146ms
+ GET /api/gis-proxy?url=https%3A%2F%2Ftiles.openseamap.org%2Fseamark%2F13%2F7538%2F4919.png 200 in 159ms
+ GET /api/gis-proxy?url=https%3A%2F%2Ftiles.openseamap.org%2Fseamark%2F13%2F7538%2F4921.png 200 in 136ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16828376.147%252C-4030983.124%252C16833268.117%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 6736ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16828376.147%252C-4040767.063%252C16833268.117%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 10164ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16833268.117%252C-4040767.063%252C16838160.087%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 9559ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16838160.087%252C-4030983.124%252C16843052.057%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 9650ms
+ ✓ Compiled in 641ms (493 modules)
+ GET / 200 in 67ms
+ ✓ Compiled in 611ms (493 modules)
+ GET / 200 in 59ms
+ ✓ Compiled in 531ms (493 modules)
+ GET / 200 in 75ms
+ ✓ Compiled in 743ms (493 modules)
+ GET / 200 in 153ms
+ GET / 200 in 303ms
+ ✓ Compiled in 557ms (493 modules)
+ GET / 200 in 57ms
+ ✓ Compiled in 492ms (493 modules)
+ GET / 200 in 92ms
+ ✓ Compiled in 465ms (493 modules)
+ GET / 200 in 77ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16823484.177%252C-4030983.124%252C16828376.147%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 1015ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16843052.057%252C-4035875.093%252C16847944.027%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1528ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16843052.057%252C-4030983.124%252C16847944.027%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1552ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16843052.057%252C-4040767.063%252C16847944.027%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1917ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16843052.057%252C-4026091.154%252C16847944.027%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1954ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16823484.177%252C-4035875.093%252C16828376.147%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1058ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16843052.057%252C-4040767.063%252C16847944.027%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1001ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16823484.177%252C-4030983.124%252C16828376.147%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1235ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16823484.177%252C-4035875.093%252C16828376.147%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 987ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16847944.027%252C-4035875.093%252C16852835.996%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 409ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16847944.027%252C-4030983.124%252C16852835.996%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 472ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16823484.177%252C-4030983.124%252C16828376.147%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 3310ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16847944.027%252C-4040767.063%252C16852835.996%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 394ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16847944.027%252C-4026091.154%252C16852835.996%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 418ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16823484.177%252C-4026091.154%252C16828376.147%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1553ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16847944.027%252C-4035875.093%252C16852835.996%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 454ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16843052.057%252C-4030983.124%252C16847944.027%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 517ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16843052.057%252C-4026091.154%252C16847944.027%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 593ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16823484.177%252C-4035875.093%252C16828376.147%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 393ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16823484.177%252C-4040767.063%252C16828376.147%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 408ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16823484.177%252C-4026091.154%252C16828376.147%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 969ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16847944.027%252C-4035875.093%252C16852835.996%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 750ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16823484.177%252C-4040767.063%252C16828376.147%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 500ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16847944.027%252C-4040767.063%252C16852835.996%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 595ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16843052.057%252C-4035875.093%252C16847944.027%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 565ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16847944.027%252C-4030983.124%252C16852835.996%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 415ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16843052.057%252C-4040767.063%252C16847944.027%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 320ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16843052.057%252C-4026091.154%252C16847944.027%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 326ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16823484.177%252C-4026091.154%252C16828376.147%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 336ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16843052.057%252C-4030983.124%252C16847944.027%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 396ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16847944.027%252C-4026091.154%252C16852835.996%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 673ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_seabed_reef_extent%2FMapServer%2Fexport%3Fbbox%3D16843052.057%252C-4035875.093%252C16847944.027%252C-4030983.124%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A1 200 in 312ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16847944.027%252C-4040767.063%252C16852835.996%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 699ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16847944.027%252C-4030983.124%252C16852835.996%252C-4026091.154%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 779ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fmapprod3.environment.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FMarine%2FNSW_Bathymetry%2FMapServer%2Fexport%3Fbbox%3D16823484.177%252C-4040767.063%252C16828376.147%252C-4035875.093%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1254ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16847944.027%252C-4026091.154%252C16852835.996%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 5009ms
+ ✓ Compiled in 509ms (493 modules)
+ GET / 200 in 72ms
+ ✓ Compiled in 6.8s (1044 modules)
+ GET / 200 in 217ms
+ ✓ Compiled in 850ms (493 modules)
+ GET / 200 in 145ms
+ GET /api/gis-proxy?url=https%3A%2F%2Fspatial.industry.nsw.gov.au%2Farcgis%2Frest%2Fservices%2FFisheries_Portal%2FNSW_Marine_Protected_Areas%2FMapServer%2Fexport%3Fbbox%3D16847944.027%252C-4026091.154%252C16852835.996%252C-4021199.184%26size%3D256%252C256%26dpi%3D96%26format%3Dpng32%26transparent%3Dtrue%26bboxSR%3D3857%26imageSR%3D3857%26f%3Dimage%26layers%3Dshow%253A0 200 in 1108ms
+ ✓ Compiled in 1022ms (493 modules)
+ GET / 200 in 92ms
+Terminated
+[?25h

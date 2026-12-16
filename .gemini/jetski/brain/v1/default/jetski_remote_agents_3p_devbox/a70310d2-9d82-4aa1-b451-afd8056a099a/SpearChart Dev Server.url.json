@@ -1,0 +1,5 @@
+{
+  "url": "http://localhost:3000",
+  "title": "SpearChart — Phase 1 海图预览",
+  "description": "Next.js 15 开发服务器，已加载 NSW 高清航拍、5m 水深、岩礁边界、海洋保护区与 OpenSeaMap 航标图层。"
+}

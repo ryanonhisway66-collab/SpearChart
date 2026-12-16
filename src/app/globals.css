@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #020617;
+  color: #f8fafc;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #0a192f;
+  font-family: inherit;
+}
+
+/* Dark frosted scrollbar inside floating panels */
+.spearchart-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.spearchart-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.spearchart-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.55);
+  border-radius: 9999px;
+}
+
+.spearchart-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.8);
+}
+
+/* Temporary Point Inspector probe beacon */
+.spearchart-probe-marker {
+  background: transparent;
+  border: none;
+}
+
+.spearchart-probe-ring {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spearchart-probe-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(34, 211, 238, 0.35);
+  border: 1.5px solid rgba(34, 211, 238, 0.9);
+  animation: spearchart-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.spearchart-probe-core {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #22d3ee;
+  border: 2px solid #020617;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.95);
+}
+
+@keyframes spearchart-ping {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.95;
+  }
+  75%,
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+/* Custom Waypoint marker and dark popups */
+.spearchart-waypoint-icon {
+  background: transparent;
+  border: none;
+}
+
+.spearchart-dark-popup .leaflet-popup-content-wrapper {
+  background: rgba(2, 6, 23, 0.94);
+  color: #f1f5f9;
+  border: 1px solid rgba(51, 65, 85, 0.85);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+}
+
+.spearchart-dark-popup .leaflet-popup-tip {
+  background: rgba(2, 6, 23, 0.94);
+  border: 1px solid rgba(51, 65, 85, 0.85);
+}
+
+.spearchart-dark-popup .leaflet-popup-close-button {
+  color: #94a3b8;
+}
+
+.spearchart-dark-popup .leaflet-popup-close-button:hover {
+  color: #f8fafc;
+}
+
+/* Distance measurement segment tooltips */
+.spearchart-measure-tooltip {
+  background: rgba(2, 6, 23, 0.9);
+  border: 1px solid rgba(245, 158, 11, 0.65);
+  color: #fde68a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.spearchart-measure-tooltip::before {
+  display: none;
+}
+
+.spearchart-measure-total-tooltip {
+  background: rgba(245, 158, 11, 0.95);
+  border: 1px solid rgba(254, 243, 199, 0.8);
+  color: #020617;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 7px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+}
+
+.spearchart-measure-total-tooltip::before {
+  display: none;
+}
+
+/* Real-time GPS blue dot */
+.spearchart-gps-marker {
+  background: transparent;
+  border: none;
+}
+
+.spearchart-gps-dot-wrap {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spearchart-gps-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.35);
+  border: 1.5px solid rgba(56, 189, 248, 0.85);
+  animation: spearchart-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.spearchart-gps-core {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #0ea5e9;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.95);
+}
+
+/* Keep Leaflet built-in controls below floating app panels & modals (z-800+) */
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 750;
+}
+
+.leaflet-control-attribution {
+  background: rgba(2, 6, 23, 0.72) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+  max-width: calc(100vw - 12px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+/* Prevent Leaflet top-right zoom controls from colliding with mobile MapToolbar */
+@media (max-width: 767px) {
+  .leaflet-top.leaflet-right {
+    top: 56px;
+  }
+  .leaflet-bottom.leaflet-left {
+    bottom: 64px;
+  }
+  .leaflet-bottom.leaflet-right {
+    bottom: 0;
+  }
+}
+
+

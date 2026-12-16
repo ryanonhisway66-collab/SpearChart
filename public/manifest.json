@@ -1,0 +1,32 @@
+{
+  "name": "SpearChart — 近岸渔猎高精度海图",
+  "short_name": "SpearChart",
+  "description": "自用高精度近岸渔猎海图 PWA，集成 NSW 高清航拍、5m LiDAR 水深地形、岩礁边界、海洋保护区、私人潜点与离线海域缓存。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "lang": "zh-CN",
+  "categories": ["navigation", "sports", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+=== 1. NSW_Bathymetry IDENTIFY ===
+200 application/json;charset=UTF-8 {"results":[{"layerId":0,"layerName":"BathymetryMosaic_MarineLiDAR_MultiBeam_DEM","displayFieldName":"","attributes":{"Pixel Value":"NoData"}}]}
+
+=== 2. NSW_seabed_reef_extent IDENTIFY ===
+200 application/json;charset=UTF-8 {"results":[{"layerId":1,"layerName":"NSW_ReefExtent_2023","displayFieldName":"REEF","value":"Reef","attributes":{"OBJECTID":"16901","REEF":"Reef","Source":"Coastal and Marine Team, NSW Department of Planning and Environment 2023","Description":"Reef outcrops derived from marine lidar and multibeam echosounder data","ORIG_FID":"13582","Shape":"Polygon","Shape.STArea()":"0.000036","Shape.STLength()":"0.032538"}}]}
+
+=== 3. NSW_Marine_Protected_Areas IDENTIFY (Cape Banks) ===
+200 application/json;charset=UTF-8 {"results":[{"layerId":0,"layerName":"Marine Protected Areas","displayFieldName":"NAME","value":"Cape Banks","attributes":{"OBJECTID":"293","PA_PID":"117_0001_M","PA_ID":"117","NAME":"Cape Banks","TYPE":"Aquatic Reserve","TYPE_ABBR":"AQR","IUCN":"IV","NRS_MPA":"Y","GAZ_AREA":"23.150854","GIS_AREA":"23.190946","GAZ_DATE":"31/03/2002","LATEST_GAZ":"31/03/2002","STATE":"NSW","AUTHORITY":"NSW DPIRD","DATASOURCE":"NSW DPIRD","GOVERNANCE":"G","COMMENTS":"Cape Banks Aquatic Reserve","ENVIRON":"M","MGT_PLAN":"N","RES_NUMBER":"W0005","ZONE_TYPE":"Aquatic Reserve","EPBC":"State","LONGITUDE":"151.245631","LATITUDE":"-33.999869","Shape":"Polygon","Shape.STArea()":"0.000023","Shape.STLength()":"0.04997"}}]}
+
+=== 4. Seamap NBHL WMS GetFeatureInfo ===
+200 application/json;charset=UTF-8 {"type":"FeatureCollection","features":[{"type":"Feature","id":"SeamapAus_National_Benthic_Habitat_Layer.3939","geometry":{"type":"MultiPolygon","coordinates":[[[[151.2314,-34.0174],[151.2309,-34.0179],[151.2308,-34.0179],[151.2308,-34.0179],[151.2308,-34.0179],[151.2308,-34.0179],[151.2307,-34.0179],[151.2307,-34.018],[151.2307,-34.018],[151.2307,-34.018],[151.2306,-34.018],[151.2306,-34.0181],[151.2306,-34.0181],[151.2306,-34.0181],[151.2305,-34.0181],[151.2305,-34.0181],[151.2304,-34.0181],[151.2304,-34.0181],[151.2304,-34.0181],[151.2304,-34.0182],[151.2304,-34.0182],[151.2304,-34.0182],[151.2304,-34.0182],[151.2304,-34.0182],[151.2303,-34.0182],[151.2297,-34.0182],[151.2296,-34.0189],[151.2297,-34.0191],[151.2296,-34.0192],[151.2295,-34.0195],[151.2295,-34.0196],[151.2294,-34.02],[151
+
+=== 5. LEGENDS CHECK ===
+bathy_legend 200 text/plain;charset=UTF-8 bytes=2829 magic=b'{\n "laye'
+reef_legend 200 text/plain;charset=UTF-8 bytes=3372 magic=b'{\n "laye'
+mpa_legend 200 text/plain;charset=UTF-8 bytes=4066 magic=b'{\n "laye'
+seamap_legend 200 image/png bytes=17688 magic=b'\x89PNG\r\n\x1a\n'

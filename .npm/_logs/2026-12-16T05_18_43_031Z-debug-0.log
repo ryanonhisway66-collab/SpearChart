@@ -1,0 +1,454 @@
+0 verbose cli /opt/nvm/versions/node/v22.23.5/bin/node /opt/nvm/current/bin/npm
+1 info using npm@12.2.2
+2 info using node@v22.23.5
+3 silly config load:file:/opt/nvm/versions/node/v22.23.5/lib/node_modules/npm/npmrc
+4 silly config load:file:/home/antigravity/.npmrc
+5 silly config load:file:/opt/nvm/versions/node/v22.23.5/etc/npmrc
+6 verbose title npm install dexie togpx @tmcw/togeojson
+7 verbose argv "install" "dexie" "togpx" "@tmcw/togeojson"
+8 verbose logfile logs-max:10 dir:/home/antigravity/.npm/_logs/2026-12-16T05_18_43_031Z-
+9 verbose logfile /home/antigravity/.npm/_logs/2026-12-16T05_18_43_031Z-debug-0.log
+10 silly logfile done cleaning log files
+11 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+12 silly idealTree buildDeps
+13 silly fetch manifest dexie@*
+14 silly packumentCache full:https://registry.npmjs.org/dexie cache-miss
+15 http fetch GET 200 https://registry.npmjs.org/dexie 231ms (cache miss)
+16 silly packumentCache full:https://registry.npmjs.org/dexie set size:undefined disposed:false
+17 silly fetch manifest togpx@*
+18 silly packumentCache full:https://registry.npmjs.org/togpx cache-miss
+19 http fetch GET 200 https://registry.npmjs.org/togpx 190ms (cache miss)
+20 silly packumentCache full:https://registry.npmjs.org/togpx set size:undefined disposed:false
+21 silly fetch manifest @tmcw/togeojson@*
+22 silly packumentCache full:https://registry.npmjs.org/@tmcw%2ftogeojson cache-miss
+23 http fetch GET 200 https://registry.npmjs.org/@tmcw%2ftogeojson 105ms (cache miss)
+24 silly packumentCache full:https://registry.npmjs.org/@tmcw%2ftogeojson set size:undefined disposed:false
+25 silly placeDep ROOT @tmcw/togeojson@7.1.4 OK for: spearchart@0.1.0 want: *
+26 silly placeDep ROOT dexie@4.4.7 OK for: spearchart@0.1.0 want: *
+27 silly placeDep ROOT togpx@0.5.4 OK for: spearchart@0.1.0 want: *
+28 silly fetch manifest concat-stream@~1.0.1
+29 silly packumentCache full:https://registry.npmjs.org/concat-stream cache-miss
+30 silly fetch manifest jxon@~2.0.0-beta.5
+31 silly packumentCache full:https://registry.npmjs.org/jxon cache-miss
+32 silly fetch manifest optimist@~0.3.5
+33 silly packumentCache full:https://registry.npmjs.org/optimist cache-miss
+34 http fetch GET 200 https://registry.npmjs.org/concat-stream 45ms (cache miss)
+35 silly packumentCache full:https://registry.npmjs.org/concat-stream set size:undefined disposed:false
+36 silly fetch manifest xmldom@~0.1.17
+37 silly packumentCache full:https://registry.npmjs.org/xmldom cache-miss
+38 http fetch GET 200 https://registry.npmjs.org/xmldom 43ms (cache miss)
+39 silly packumentCache full:https://registry.npmjs.org/xmldom set size:undefined disposed:false
+40 http fetch GET 200 https://registry.npmjs.org/optimist 124ms (cache miss)
+41 silly packumentCache full:https://registry.npmjs.org/optimist set size:undefined disposed:false
+42 http fetch GET 200 https://registry.npmjs.org/jxon 208ms (cache miss)
+43 silly packumentCache full:https://registry.npmjs.org/jxon set size:undefined disposed:false
+44 silly placeDep ROOT concat-stream@1.0.1 OK for: togpx@0.5.4 want: ~1.0.1
+45 silly placeDep ROOT jxon@2.0.0-beta.5 OK for: togpx@0.5.4 want: ~2.0.0-beta.5
+46 silly placeDep ROOT optimist@0.3.7 OK for: togpx@0.5.4 want: ~0.3.5
+47 silly placeDep ROOT xmldom@0.1.31 OK for: togpx@0.5.4 want: ~0.1.17
+48 silly fetch manifest bops@0.0.6
+49 silly packumentCache full:https://registry.npmjs.org/bops cache-miss
+50 silly fetch manifest xmldom@^0.1.21
+51 silly packumentCache full:https://registry.npmjs.org/xmldom cache-miss
+52 silly fetch manifest wordwrap@~0.0.2
+53 silly packumentCache full:https://registry.npmjs.org/wordwrap cache-miss
+54 http cache https://registry.npmjs.org/xmldom 16ms (cache hit)
+55 silly packumentCache full:https://registry.npmjs.org/xmldom set size:90242 disposed:false
+56 http fetch GET 200 https://registry.npmjs.org/wordwrap 38ms (cache miss)
+57 silly packumentCache full:https://registry.npmjs.org/wordwrap set size:undefined disposed:false
+58 http fetch GET 200 https://registry.npmjs.org/bops 95ms (cache miss)
+59 silly packumentCache full:https://registry.npmjs.org/bops set size:undefined disposed:false
+60 silly placeDep ROOT bops@0.0.6 OK for: concat-stream@1.0.1 want: 0.0.6
+61 silly fetch manifest base64-js@0.0.2
+62 silly packumentCache full:https://registry.npmjs.org/base64-js cache-miss
+63 silly fetch manifest to-utf8@0.0.1
+64 silly packumentCache full:https://registry.npmjs.org/to-utf8 cache-miss
+65 http fetch GET 200 https://registry.npmjs.org/base64-js 69ms (cache miss)
+66 silly packumentCache full:https://registry.npmjs.org/base64-js set size:undefined disposed:false
+67 http fetch GET 200 https://registry.npmjs.org/to-utf8 107ms (cache miss)
+68 silly packumentCache full:https://registry.npmjs.org/to-utf8 set size:undefined disposed:false
+69 silly placeDep ROOT base64-js@0.0.2 OK for: bops@0.0.6 want: 0.0.2
+70 silly placeDep ROOT to-utf8@0.0.1 OK for: bops@0.0.6 want: 0.0.1
+71 silly placeDep ROOT wordwrap@0.0.3 OK for: optimist@0.3.7 want: ~0.0.2
+72 silly reify mark retired [ '/home/antigravity/node_modules/@emnapi/runtime' ]
+73 silly reify moves {
+73 silly reify   '/home/antigravity/node_modules/@emnapi/runtime': '/home/antigravity/node_modules/@emnapi/.runtime-z8VLqk5n'
+73 silly reify }
+74 silly audit bulk request {
+74 silly audit   '@alloc/quick-lru': [ '5.3.0' ],
+74 silly audit   '@emnapi/runtime': [ '1.11.3' ],
+74 silly audit   '@img/colour': [ '1.1.0' ],
+74 silly audit   '@img/sharp-darwin-arm64': [ '0.35.6' ],
+74 silly audit   '@img/sharp-darwin-x64': [ '0.35.6' ],
+74 silly audit   '@img/sharp-freebsd-wasm32': [ '0.35.6' ],
+74 silly audit   '@img/sharp-libvips-darwin-arm64': [ '1.3.5' ],
+74 silly audit   '@img/sharp-libvips-darwin-x64': [ '1.3.5' ],
+74 silly audit   '@img/sharp-libvips-linux-arm': [ '1.3.5' ],
+74 silly audit   '@img/sharp-libvips-linux-arm64': [ '1.3.5' ],
+74 silly audit   '@img/sharp-libvips-linux-ppc64': [ '1.3.5' ],
+74 silly audit   '@img/sharp-libvips-linux-riscv64': [ '1.3.5' ],
+74 silly audit   '@img/sharp-libvips-linux-s390x': [ '1.3.5' ],
+74 silly audit   '@img/sharp-libvips-linux-x64': [ '1.3.5' ],
+74 silly audit   '@img/sharp-libvips-linuxmusl-arm64': [ '1.3.5' ],
+74 silly audit   '@img/sharp-libvips-linuxmusl-x64': [ '1.3.5' ],
+74 silly audit   '@img/sharp-linux-arm': [ '0.35.6' ],
+74 silly audit   '@img/sharp-linux-arm64': [ '0.35.6' ],
+74 silly audit   '@img/sharp-linux-ppc64': [ '0.35.6' ],
+74 silly audit   '@img/sharp-linux-riscv64': [ '0.35.6' ],
+74 silly audit   '@img/sharp-linux-s390x': [ '0.35.6' ],
+74 silly audit   '@img/sharp-linux-x64': [ '0.35.6' ],
+74 silly audit   '@img/sharp-linuxmusl-arm64': [ '0.35.6' ],
+74 silly audit   '@img/sharp-linuxmusl-x64': [ '0.35.6' ],
+74 silly audit   '@img/sharp-wasm32': [ '0.35.6' ],
+74 silly audit   '@img/sharp-webcontainers-wasm32': [ '0.35.6' ],
+74 silly audit   '@img/sharp-win32-arm64': [ '0.35.6' ],
+74 silly audit   '@img/sharp-win32-ia32': [ '0.35.6' ],
+74 silly audit   '@img/sharp-win32-x64': [ '0.35.6' ],
+74 silly audit   '@jridgewell/gen-mapping': [ '0.3.13' ],
+74 silly audit   '@jridgewell/remapping': [ '2.3.5' ],
+74 silly audit   '@jridgewell/resolve-uri': [ '3.1.3' ],
+74 silly audit   '@jridgewell/sourcemap-codec': [ '1.6.0' ],
+74 silly audit   '@jridgewell/trace-mapping': [ '0.3.31' ],
+74 silly audit   '@next/env': [ '15.5.31' ],
+74 silly audit   '@next/swc-darwin-arm64': [ '15.5.31' ],
+74 silly audit   '@next/swc-darwin-x64': [ '15.5.31' ],
+74 silly audit   '@next/swc-linux-arm64-gnu': [ '15.5.31' ],
+74 silly audit   '@next/swc-linux-arm64-musl': [ '15.5.31' ],
+74 silly audit   '@next/swc-linux-x64-gnu': [ '15.5.31' ],
+74 silly audit   '@next/swc-linux-x64-musl': [ '15.5.31' ],
+74 silly audit   '@next/swc-win32-arm64-msvc': [ '15.5.31' ],
+74 silly audit   '@next/swc-win32-x64-msvc': [ '15.5.31' ],
+74 silly audit   '@swc/helpers': [ '0.5.15' ],
+74 silly audit   '@tailwindcss/node': [ '4.3.5' ],
+74 silly audit   '@tailwindcss/oxide': [ '4.3.5' ],
+74 silly audit   '@tailwindcss/oxide-android-arm64': [ '4.3.5' ],
+74 silly audit   '@tailwindcss/oxide-darwin-arm64': [ '4.3.5' ],
+74 silly audit   '@tailwindcss/oxide-darwin-x64': [ '4.3.5' ],
+74 silly audit   '@tailwindcss/oxide-freebsd-x64': [ '4.3.5' ],
+74 silly audit   '@tailwindcss/oxide-linux-arm-gnueabihf': [ '4.3.5' ],
+74 silly audit   '@tailwindcss/oxide-linux-arm64-gnu': [ '4.3.5' ],
+74 silly audit   '@tailwindcss/oxide-linux-arm64-musl': [ '4.3.5' ],
+74 silly audit   '@tailwindcss/oxide-linux-x64-gnu': [ '4.3.5' ],
+74 silly audit   '@tailwindcss/oxide-linux-x64-musl': [ '4.3.5' ],
+74 silly audit   '@tailwindcss/oxide-wasm32-wasi': [ '4.3.5' ],
+74 silly audit   tslib: [ '2.9.1', '2.8.1' ],
+74 silly audit   '@tailwindcss/oxide-win32-arm64-msvc': [ '4.3.5' ],
+74 silly audit   '@tailwindcss/oxide-win32-x64-msvc': [ '4.3.5' ],
+74 silly audit   '@tailwindcss/postcss': [ '4.3.5' ],
+74 silly audit   '@terraformer/arcgis': [ '2.2.2' ],
+74 silly audit   '@terraformer/common': [ '2.2.2' ],
+74 silly audit   '@types/esri-leaflet': [ '3.0.4' ],
+74 silly audit   '@types/geojson': [ '7946.0.16' ],
+74 silly audit   '@types/leaflet': [ '1.9.23' ],
+74 silly audit   '@types/node': [ '22.20.8' ],
+74 silly audit   '@types/react': [ '19.3.4' ],
+74 silly audit   '@types/react-dom': [ '19.3.0' ],
+74 silly audit   'caniuse-lite': [ '1.0.30001834' ],
+74 silly audit   'client-only': [ '0.0.1' ],
+74 silly audit   csstype: [ '3.2.4' ],
+74 silly audit   'detect-libc': [ '2.1.2' ],
+74 silly audit   'enhanced-resolve': [ '5.27.3' ],
+74 silly audit   'esri-leaflet': [ '3.0.19' ],
+74 silly audit   'graceful-fs': [ '4.2.12' ],
+74 silly audit   jiti: [ '2.7.0' ],
+74 silly audit   leaflet: [ '1.9.4' ],
+74 silly audit   lightningcss: [ '1.33.0' ],
+74 silly audit   'lightningcss-android-arm64': [ '1.33.0' ],
+74 silly audit   'lightningcss-darwin-arm64': [ '1.33.0' ],
+74 silly audit   'lightningcss-darwin-x64': [ '1.33.0' ],
+74 silly audit   'lightningcss-freebsd-x64': [ '1.33.0' ],
+74 silly audit   'lightningcss-linux-arm-gnueabihf': [ '1.33.0' ],
+74 silly audit   'lightningcss-linux-arm64-gnu': [ '1.33.0' ],
+74 silly audit   'lightningcss-linux-arm64-musl': [ '1.33.0' ],
+74 silly audit   'lightningcss-linux-x64-gnu': [ '1.33.0' ],
+74 silly audit   'lightningcss-linux-x64-musl': [ '1.33.0' ],
+74 silly audit   'lightningcss-win32-arm64-msvc': [ '1.33.0' ],
+74 silly audit   'lightningcss-win32-x64-msvc': [ '1.33.0' ],
+74 silly audit   'lucide-react': [ '0.487.0' ],
+74 silly audit   'magic-string': [ '1.5.0' ],
+74 silly audit   nanoid: [ '3.3.20' ],
+74 silly audit   next: [ '15.5.31' ],
+74 silly audit   postcss: [ '8.4.31', '8.5.35' ],
+74 silly audit   picocolors: [ '1.1.1' ],
+74 silly audit   react: [ '19.3.1' ],
+74 silly audit   'react-dom': [ '19.3.1' ],
+74 silly audit   scheduler: [ '0.28.0' ],
+74 silly audit   semver: [ '7.8.6' ],
+74 silly audit   sharp: [ '0.35.6' ],
+74 silly audit   'source-map-js': [ '1.3.0' ],
+74 silly audit   'styled-jsx': [ '5.1.6' ],
+74 silly audit   tailwindcss: [ '4.3.5' ],
+74 silly audit   tapable: [ '2.3.6' ],
+74 silly audit   'tiny-binary-search': [ '1.0.3' ],
+74 silly audit   typescript: [ '5.9.3' ],
+74 silly audit   'undici-types': [ '6.21.0' ],
+74 silly audit   '@tmcw/togeojson': [ '7.1.4' ],
+74 silly audit   dexie: [ '4.4.7' ],
+74 silly audit   togpx: [ '0.5.4' ],
+74 silly audit   'concat-stream': [ '1.0.1' ],
+74 silly audit   jxon: [ '2.0.0-beta.5' ],
+74 silly audit   optimist: [ '0.3.7' ],
+74 silly audit   xmldom: [ '0.1.31' ],
+74 silly audit   bops: [ '0.0.6' ],
+74 silly audit   'base64-js': [ '0.0.2' ],
+74 silly audit   'to-utf8': [ '0.0.1' ],
+74 silly audit   wordwrap: [ '0.0.3' ],
+74 silly audit   '@emnapi/core': [ '1.11.3' ],
+74 silly audit   '@emnapi/wasi-threads': [ '1.2.3' ],
+74 silly audit   '@napi-rs/wasm-runtime': [ '1.2.2' ],
+74 silly audit   '@tybys/wasm-util': [ '0.10.3' ]
+74 silly audit }
+75 http cache to-utf8@https://registry.npmjs.org/to-utf8/-/to-utf8-0.0.1.tgz 0ms (cache hit)
+76 http cache wordwrap@https://registry.npmjs.org/wordwrap/-/wordwrap-0.0.3.tgz 0ms (cache hit)
+77 http cache base64-js@https://registry.npmjs.org/base64-js/-/base64-js-0.0.2.tgz 0ms (cache hit)
+78 http cache bops@https://registry.npmjs.org/bops/-/bops-0.0.6.tgz 0ms (cache hit)
+79 http cache optimist@https://registry.npmjs.org/optimist/-/optimist-0.3.7.tgz 0ms (cache hit)
+80 http cache xmldom@https://registry.npmjs.org/xmldom/-/xmldom-0.1.31.tgz 0ms (cache hit)
+81 http cache jxon@https://registry.npmjs.org/jxon/-/jxon-2.0.0-beta.5.tgz 0ms (cache hit)
+82 http cache concat-stream@https://registry.npmjs.org/concat-stream/-/concat-stream-1.0.1.tgz 0ms (cache hit)
+83 http cache togpx@https://registry.npmjs.org/togpx/-/togpx-0.5.4.tgz 0ms (cache hit)
+84 http cache @tmcw/togeojson@https://registry.npmjs.org/@tmcw/togeojson/-/togeojson-7.1.4.tgz 0ms (cache hit)
+85 http cache dexie@https://registry.npmjs.org/dexie/-/dexie-4.4.7.tgz 0ms (cache hit)
+86 silly tarball no local data for to-utf8@https://registry.npmjs.org/to-utf8/-/to-utf8-0.0.1.tgz. Extracting by manifest.
+87 silly tarball no local data for wordwrap@https://registry.npmjs.org/wordwrap/-/wordwrap-0.0.3.tgz. Extracting by manifest.
+88 silly tarball no local data for base64-js@https://registry.npmjs.org/base64-js/-/base64-js-0.0.2.tgz. Extracting by manifest.
+89 silly tarball no local data for bops@https://registry.npmjs.org/bops/-/bops-0.0.6.tgz. Extracting by manifest.
+90 silly tarball no local data for optimist@https://registry.npmjs.org/optimist/-/optimist-0.3.7.tgz. Extracting by manifest.
+91 silly tarball no local data for xmldom@https://registry.npmjs.org/xmldom/-/xmldom-0.1.31.tgz. Extracting by manifest.
+92 silly tarball no local data for jxon@https://registry.npmjs.org/jxon/-/jxon-2.0.0-beta.5.tgz. Extracting by manifest.
+93 silly tarball no local data for concat-stream@https://registry.npmjs.org/concat-stream/-/concat-stream-1.0.1.tgz. Extracting by manifest.
+94 silly tarball no local data for togpx@https://registry.npmjs.org/togpx/-/togpx-0.5.4.tgz. Extracting by manifest.
+95 silly tarball no local data for @tmcw/togeojson@https://registry.npmjs.org/@tmcw/togeojson/-/togeojson-7.1.4.tgz. Extracting by manifest.
+96 silly tarball no local data for dexie@https://registry.npmjs.org/dexie/-/dexie-4.4.7.tgz. Extracting by manifest.
+97 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 210ms
+98 silly audit report {
+98 silly audit report   postcss: [
+98 silly audit report     {
+98 silly audit report       id: 1130709,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-fxqj-rqcc-2cmp',
+98 silly audit report       title: 'PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset',
+98 silly audit report       severity: 'moderate',
+98 silly audit report       vulnerable_versions: '<=8.5.22',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1117015,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-qx2v-qp2m-jg93',
+98 silly audit report       title: 'PostCSS has XSS via Unescaped </style> in its CSS Stringify Output',
+98 silly audit report       severity: 'moderate',
+98 silly audit report       vulnerable_versions: '<8.5.10',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1124252,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-6g55-p6wh-862q',
+98 silly audit report       title: 'PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments',
+98 silly audit report       severity: 'high',
+98 silly audit report       vulnerable_versions: '<=8.5.11',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1139510,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-r28c-9q8g-f849',
+98 silly audit report       title: 'PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure',
+98 silly audit report       severity: 'high',
+98 silly audit report       vulnerable_versions: '<=8.5.17',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     }
+98 silly audit report   ],
+98 silly audit report   xmldom: [
+98 silly audit report     {
+98 silly audit report       id: 1158516,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-6gmq-8vp8-gcm6',
+98 silly audit report       title: 'xmldom: XML fragment injection via invalid EntityReference.nodeName during requireWellFormed serialization',
+98 silly audit report       severity: 'moderate',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1096547,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-5fg8-2547-mr8q',
+98 silly audit report       title: 'Misinterpretation of malicious XML input',
+98 silly audit report       severity: 'moderate',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1117098,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-wh4c-j3r5-mjhp',
+98 silly audit report       title: 'xmldom: XML injection via unsafe CDATA serialization allows attacker-controlled markup insertion',
+98 silly audit report       severity: 'high',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1117892,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-2v35-w6hq-6mfw',
+98 silly audit report       title: 'xmldom: Uncontrolled recursion in XML serialization leads to DoS',
+98 silly audit report       severity: 'high',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1117895,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-f6ww-3ggp-fr8h',
+98 silly audit report       title: 'xmldom has XML injection through unvalidated DocumentType serialization',
+98 silly audit report       severity: 'high',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1117898,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-x6wf-f3px-wcqx',
+98 silly audit report       title: 'xmldom has XML node injection through unvalidated processing instruction serialization',
+98 silly audit report       severity: 'high',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1117901,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-j759-j44w-7fr8',
+98 silly audit report       title: 'xmldom has XML node injection through unvalidated comment serialization',
+98 silly audit report       severity: 'high',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1090199,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-h6q6-9hqw-rwfv',
+98 silly audit report       title: 'Misinterpretation of malicious XML input',
+98 silly audit report       severity: 'moderate',
+98 silly audit report       vulnerable_versions: '<0.5.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1091573,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-crh6-fp67-6883',
+98 silly audit report       title: 'xmldom allows multiple root nodes in a DOM',
+98 silly audit report       severity: 'critical',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1193694,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-c7q8-3ch8-vqpv',
+98 silly audit report       title: 'xmldom: Processing Instruction Target Injection Bypasses requireWellFormed',
+98 silly audit report       severity: 'high',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1193688,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-w2rr-34g9-rvrj',
+98 silly audit report       title: 'xmldom: Element name injection via createElement() bypasses requireWellFormed',
+98 silly audit report       severity: 'high',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1193691,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-4w3w-2rp5-g8jm',
+98 silly audit report       title: 'xmldom: Attribute name injection via setAttribute() bypasses requireWellFormed',
+98 silly audit report       severity: 'high',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1193698,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-27p8-2357-5qqv',
+98 silly audit report       title: 'xmldom: DocType `name` Injection Bypasses requireWellFormed',
+98 silly audit report       severity: 'high',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1193703,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-6h8r-xr42-gp59',
+98 silly audit report       title: 'xmldom: Parser silently accepts a not-well-formed end tag whose name is followed by a line break and trailing content',
+98 silly audit report       severity: 'moderate',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1193706,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-8344-3jmq-59r6',
+98 silly audit report       title: 'xmldom: Quadratic-time attribute deduplication',
+98 silly audit report       severity: 'high',
+98 silly audit report       vulnerable_versions: '<=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     },
+98 silly audit report     {
+98 silly audit report       id: 1193710,
+98 silly audit report       url: 'https://github.com/advisories/GHSA-965w-775f-mr7g',
+98 silly audit report       title: 'xmldom: Quadratic-memory consumption',
+98 silly audit report       severity: 'high',
+98 silly audit report       vulnerable_versions: '>=0.1.5 <=0.6.0',
+98 silly audit report       cwe: [Array],
+98 silly audit report       cvss: [Object]
+98 silly audit report     }
+98 silly audit report   ]
+98 silly audit report }
+99 silly packumentCache corgi:https://registry.npmjs.org/postcss cache-miss
+100 silly packumentCache corgi:https://registry.npmjs.org/xmldom cache-miss
+101 http fetch GET 200 https://registry.npmjs.org/to-utf8/-/to-utf8-0.0.1.tgz 362ms (cache miss)
+102 http fetch GET 200 https://registry.npmjs.org/base64-js/-/base64-js-0.0.2.tgz 383ms (cache miss)
+103 http fetch GET 200 https://registry.npmjs.org/concat-stream/-/concat-stream-1.0.1.tgz 392ms (cache miss)
+104 http fetch GET 200 https://registry.npmjs.org/postcss 218ms (cache revalidated)
+105 silly packumentCache corgi:https://registry.npmjs.org/postcss set size:364653 disposed:false
+106 http fetch GET 200 https://registry.npmjs.org/togpx/-/togpx-0.5.4.tgz 424ms (cache miss)
+107 http fetch GET 200 https://registry.npmjs.org/wordwrap/-/wordwrap-0.0.3.tgz 442ms (cache miss)
+108 http fetch GET 200 https://registry.npmjs.org/xmldom/-/xmldom-0.1.31.tgz 453ms (cache miss)
+109 warn deprecated xmldom@0.1.31: Deprecated due to CVE-2021-21366 resolved in 0.5.0
+110 http fetch GET 200 https://registry.npmjs.org/xmldom 278ms (cache miss)
+111 silly packumentCache corgi:https://registry.npmjs.org/xmldom set size:undefined disposed:false
+112 http fetch GET 200 https://registry.npmjs.org/jxon/-/jxon-2.0.0-beta.5.tgz 500ms (cache miss)
+113 http fetch GET 200 https://registry.npmjs.org/optimist/-/optimist-0.3.7.tgz 541ms (cache miss)
+114 http fetch GET 200 https://registry.npmjs.org/bops/-/bops-0.0.6.tgz 554ms (cache miss)
+115 silly packumentCache corgi:https://registry.npmjs.org/next cache-miss
+116 http fetch GET 200 https://registry.npmjs.org/@tmcw/togeojson/-/togeojson-7.1.4.tgz 583ms (cache miss)
+117 http fetch GET 200 https://registry.npmjs.org/next 154ms (cache revalidated)
+118 silly packumentCache corgi:https://registry.npmjs.org/next set size:25840075 disposed:false
+119 silly packumentCache corgi:https://registry.npmjs.org/togpx cache-miss
+120 silly packumentCache corgi:https://registry.npmjs.org/jxon cache-miss
+121 http fetch GET 200 https://registry.npmjs.org/dexie/-/dexie-4.4.7.tgz 1472ms (cache miss)
+122 http fetch GET 200 https://registry.npmjs.org/togpx 189ms (cache miss)
+123 silly packumentCache corgi:https://registry.npmjs.org/togpx set size:undefined disposed:false
+124 http fetch GET 200 https://registry.npmjs.org/jxon 196ms (cache miss)
+125 silly packumentCache corgi:https://registry.npmjs.org/jxon set size:undefined disposed:false
+126 silly ADD node_modules/wordwrap
+127 silly ADD node_modules/to-utf8
+128 silly ADD node_modules/base64-js
+129 silly ADD node_modules/bops
+130 silly ADD node_modules/xmldom
+131 silly ADD node_modules/optimist
+132 silly ADD node_modules/jxon
+133 silly ADD node_modules/concat-stream
+134 silly ADD node_modules/togpx
+135 silly ADD node_modules/dexie
+136 silly ADD node_modules/@tmcw/togeojson
+137 silly REMOVE node_modules/@emnapi/runtime
+138 verbose cwd /home/antigravity
+139 verbose os Linux 6.18.65
+140 verbose node v22.23.5
+141 verbose npm  v12.2.2
+142 verbose exit 0
+143 info ok

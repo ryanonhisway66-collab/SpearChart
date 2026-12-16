@@ -1,0 +1,9 @@
+npm error code ETARGET
+npm error notarget No matching version found for @types/esri-leaflet@^3.0.12.
+npm error notarget In most cases you or one of your dependencies are requesting a package version that doesn't exist.
+npm notice
+npm notice New patch version of npm available! 12.2.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm error A complete log of this run can be found in: /home/antigravity/.npm/_logs/2026-12-16T04_53_46_787Z-debug-0.log

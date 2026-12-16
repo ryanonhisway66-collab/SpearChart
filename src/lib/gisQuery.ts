@@ -1,0 +1,522 @@
+import { MARINE_LAYERS, type MarineLayerConfig } from '@/config/layers';
+import type {
+  ArcGisLegendSwatch,
+  BathymetryQueryResult,
+  HabitatQueryResult,
+  LayerLegendData,
+  MpaMatch,
+  MpaQueryResult,
+  MpaSeverity,
+  PointInspectionResult,
+  ReefQueryResult,
+} from '@/types/marine';
+
+const GIS_PROXY_BASE = '/api/gis-proxy';
+
+export function buildProxiedUrl(targetUrl: string): string {
+  return `${GIS_PROXY_BASE}?url=${encodeURIComponent(targetUrl)}`;
+}
+
+async function fetchJsonViaProxy<T>(
+  targetUrl: string,
+  signal?: AbortSignal
+): Promise<T> {
+  const res = await fetch(buildProxiedUrl(targetUrl), {
+    method: 'GET',
+    headers: { Accept: 'application/json, text/plain, */*' },
+    signal,
+  });
+
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
+
+  const text = await res.text();
+  return JSON.parse(text) as T;
+}
+
+function getLayerById(id: string): MarineLayerConfig {
+  const found = MARINE_LAYERS.find((l) => l.id === id);
+  if (!found) {
+    throw new Error(`Layer config "${id}" not found`);
+  }
+  return found;
+}
+
+function buildExtentAroundPoint(lat: number, lng: number, delta = 0.015): string {
+  return `${lng - delta},${lat - delta},${lng + delta},${lat + delta}`;
+}
+
+interface ArcGisIdentifyItem {
+  layerId?: number;
+  layerName?: string;
+  displayFieldName?: string;
+  value?: string;
+  attributes?: Record<string, string | number | null | undefined>;
+}
+
+interface ArcGisIdentifyResponse {
+  results?: ArcGisIdentifyItem[];
+  error?: { code?: number; message?: string };
+}
+
+function cleanString(value: unknown): string | undefined {
+  if (value === null || value === undefined) return undefined;
+  const s = String(value).trim();
+  if (!s || s.toUpperCase() === 'NA' || s.toUpperCase() === 'NULL' || s === 'NoData') {
+    return undefined;
+  }
+  return s;
+}
+
+async function queryBathymetry(
+  lat: number,
+  lng: number,
+  signal?: AbortSignal
+): Promise<BathymetryQueryResult> {
+  try {
+    const layer = getLayerById('nsw_bathy_dem');
+    const params = new URLSearchParams({
+      geometry: `${lng},${lat}`,
+      geometryType: 'esriGeometryPoint',
+      sr: '4326',
+      layers: 'all:0',
+      tolerance: '3',
+      mapExtent: buildExtentAroundPoint(lat, lng, 0.01),
+      imageDisplay: '800,600,96',
+      returnGeometry: 'false',
+      f: 'json',
+    });
+
+    const data = await fetchJsonViaProxy<ArcGisIdentifyResponse>(
+      `${layer.url}/identify?${params.toString()}`,
+      signal
+    );
+
+    if (data.error) {
+      return {
+        status: 'error',
+        depthM: null,
+        rawElevationM: null,
+        error: data.error.message || 'Bathymetry service error',
+      };
+    }
+
+    const first = data.results?.[0];
+    const attrs = first?.attributes ?? {};
+    const rawPixel =
+      attrs['Pixel Value'] ??
+      attrs['Service Pixel Value'] ??
+      attrs['VALUE'] ??
+      first?.value;
+
+    const cleaned = cleanString(rawPixel);
+    if (!cleaned) {
+      return { status: 'empty', depthM: null, rawElevationM: null };
+    }
+
+    const numeric = Number.parseFloat(cleaned);
+    if (Number.isNaN(numeric)) {
+      return { status: 'empty', depthM: null, rawElevationM: null };
+    }
+
+    // NSW Marine LiDAR DEM values are elevation relative to AHD (negative = underwater depth).
+    const depthM = numeric < 0 ? Math.abs(numeric) : 0;
+
+    return {
+      status: 'ok',
+      depthM: Number(depthM.toFixed(1)),
+      rawElevationM: Number(numeric.toFixed(2)),
+      sourceLabel: first?.layerName || 'NSW 5m LiDAR DEM',
+    };
+  } catch (err) {
+    if (signal?.aborted) {
+      throw err;
+    }
+    return {
+      status: 'error',
+      depthM: null,
+      rawElevationM: null,
+      error: err instanceof Error ? err.message : '水深查询失败',
+    };
+  }
+}
+
+async function queryReefExtent(
+  lat: number,
+  lng: number,
+  signal?: AbortSignal
+): Promise<ReefQueryResult> {
+  try {
+    const layer = getLayerById('nsw_reef');
+    const params = new URLSearchParams({
+      geometry: `${lng},${lat}`,
+      geometryType: 'esriGeometryPoint',
+      sr: '4326',
+      layers: 'all:1',
+      tolerance: '4',
+      mapExtent: buildExtentAroundPoint(lat, lng, 0.015),
+      imageDisplay: '800,600,96',
+      returnGeometry: 'false',
+      f: 'json',
+    });
+
+    const data = await fetchJsonViaProxy<ArcGisIdentifyResponse>(
+      `${layer.url}/identify?${params.toString()}`,
+      signal
+    );
+
+    if (data.error) {
+      return {
+        status: 'error',
+        isReef: false,
+        error: data.error.message || 'Reef service error',
+      };
+    }
+
+    const results = data.results ?? [];
+    if (results.length === 0) {
+      return { status: 'empty', isReef: false };
+    }
+
+    // Prefer an explicit "Reef" polygon if multiple features intersect
+    const reefHit =
+      results.find((r) => {
+        const val = cleanString(r.attributes?.REEF ?? r.value) ?? '';
+        return val.toLowerCase().includes('reef');
+      }) ?? results[0];
+
+    const attrs = reefHit.attributes ?? {};
+    const reefClass = cleanString(attrs.REEF ?? reefHit.value) ?? 'Unknown';
+    const isReef = reefClass.toLowerCase().includes('reef');
+
+    const normalizedAttrs: Record<string, string> = {};
+    for (const [k, v] of Object.entries(attrs)) {
+      const sv = cleanString(v);
+      if (sv && !k.startsWith('Shape')) {
+        normalizedAttrs[k] = sv;
+      }
+    }
+
+    return {
+      status: 'ok',
+      isReef,
+      reefClass,
+      source: cleanString(attrs.Source) ?? cleanString(attrs.Description),
+      attributes: normalizedAttrs,
+    };
+  } catch (err) {
+    if (signal?.aborted) {
+      throw err;
+    }
+    return {
+      status: 'error',
+      isReef: false,
+      error: err instanceof Error ? err.message : '岩礁查询失败',
+    };
+  }
+}
+
+interface GeoJsonFeatureCollection {
+  features?: Array<{
+    properties?: Record<string, unknown>;
+  }>;
+}
+
+async function querySeamapHabitat(
+  lat: number,
+  lng: number,
+  signal?: AbortSignal
+): Promise<HabitatQueryResult> {
+  try {
+    const layer = getLayerById('seamap_nbhl');
+    const layerName = typeof layer.layers === 'string' ? layer.layers : '';
+    const params = new URLSearchParams({
+      service: 'WMS',
+      version: '1.1.1',
+      request: 'GetFeatureInfo',
+      layers: layerName,
+      query_layers: layerName,
+      styles: '',
+      bbox: buildExtentAroundPoint(lat, lng, 0.01),
+      width: '101',
+      height: '101',
+      srs: 'EPSG:4326',
+      format: 'image/png',
+      info_format: 'application/json',
+      x: '50',
+      y: '50',
+      feature_count: '5',
+    });
+
+    const data = await fetchJsonViaProxy<GeoJsonFeatureCollection>(
+      `${layer.url}?${params.toString()}`,
+      signal
+    );
+
+    const features = data.features ?? [];
+    if (features.length === 0) {
+      return { status: 'empty', habitatLabel: null };
+    }
+
+    // Pick the most informative feature (preferring explicit NAT_HAB_CL / BC_Level1)
+    const bestProps =
+      features.find((f) => cleanString(f.properties?.NAT_HAB_CL))?.properties ??
+      features[0]?.properties ??
+      {};
+
+    const natHab = cleanString(bestProps.NAT_HAB_CL);
+    const sc1 = cleanString(bestProps.SC_Level1);
+    const sc2 = cleanString(bestProps.SC_Level2);
+    const bc1 = cleanString(bestProps.BC_Level1);
+    const bc2 = cleanString(bestProps.BC_Level2);
+    const habOrig = cleanString(bestProps.Hab_ORIG);
+    const tidal = cleanString(bestProps.AS_TidalZ);
+
+    const primary = natHab ?? sc2 ?? sc1 ?? habOrig ?? null;
+    const details = [
+      bc2 && bc2 !== primary ? bc2 : bc1 && bc1 !== primary ? bc1 : undefined,
+      sc1 && sc1 !== primary ? sc1 : undefined,
+      habOrig && habOrig.toLowerCase() !== primary?.toLowerCase() ? habOrig : undefined,
+      tidal,
+    ].filter(Boolean);
+
+    return {
+      status: primary ? 'ok' : 'empty',
+      habitatLabel: primary,
+      detailLabel: details.length > 0 ? details.join(' · ') : null,
+      classification: cleanString(bestProps.Data_SC) ?? cleanString(bestProps.Data_BC) ?? null,
+      rawProperties: bestProps,
+    };
+  } catch (err) {
+    if (signal?.aborted) {
+      throw err;
+    }
+    return {
+      status: 'error',
+      habitatLabel: null,
+      error: err instanceof Error ? err.message : '底质查询失败',
+    };
+  }
+}
+
+function classifyMpaSeverity(zoneType: string, typeText: string, name: string): MpaSeverity {
+  const combined = `${zoneType} ${typeText} ${name}`.toLowerCase();
+  if (
+    combined.includes('sanctuary') ||
+    combined.includes('aquatic reserve') ||
+    combined.includes('no-take') ||
+    combined.includes('no take')
+  ) {
+    return 'restricted';
+  }
+  if (
+    combined.includes('habitat protection') ||
+    combined.includes('restriction') ||
+    combined.includes('special purpose') ||
+    combined.includes('marine park') ||
+    combined.includes('reserve')
+  ) {
+    return 'caution';
+  }
+  return 'caution';
+}
+
+async function queryMarineProtectedAreas(
+  lat: number,
+  lng: number,
+  signal?: AbortSignal
+): Promise<MpaQueryResult> {
+  try {
+    const layer = getLayerById('nsw_mpa');
+    const params = new URLSearchParams({
+      geometry: `${lng},${lat}`,
+      geometryType: 'esriGeometryPoint',
+      sr: '4326',
+      layers: 'all:0',
+      tolerance: '4',
+      mapExtent: buildExtentAroundPoint(lat, lng, 0.015),
+      imageDisplay: '800,600,96',
+      returnGeometry: 'false',
+      f: 'json',
+    });
+
+    const data = await fetchJsonViaProxy<ArcGisIdentifyResponse>(
+      `${layer.url}/identify?${params.toString()}`,
+      signal
+    );
+
+    if (data.error) {
+      return {
+        status: 'error',
+        severity: 'none',
+        matches: [],
+        error: data.error.message || '保护区查询失败',
+      };
+    }
+
+    const results = data.results ?? [];
+    if (results.length === 0) {
+      return { status: 'empty', severity: 'none', matches: [] };
+    }
+
+    const seen = new Set<string>();
+    const matches: MpaMatch[] = [];
+
+    for (const item of results) {
+      const attrs = item.attributes ?? {};
+      const name =
+        cleanString(attrs.NAME) ??
+        cleanString(attrs.COMMENTS) ??
+        cleanString(item.value) ??
+        'NSW Marine Protected Area';
+      const zoneType =
+        cleanString(attrs.ZONE_TYPE) ??
+        cleanString(attrs.TYPE) ??
+        'Marine Protected Area';
+      const typeText = cleanString(attrs.TYPE) ?? '';
+      const dedupeKey = `${name}|${zoneType}`;
+      if (seen.has(dedupeKey)) continue;
+      seen.add(dedupeKey);
+
+      const severity = classifyMpaSeverity(zoneType, typeText, name);
+      const normalizedAttrs: Record<string, string> = {};
+      for (const [k, v] of Object.entries(attrs)) {
+        const sv = cleanString(v);
+        if (sv && !k.startsWith('Shape')) {
+          normalizedAttrs[k] = sv;
+        }
+      }
+
+      matches.push({
+        name,
+        zoneType,
+        parkName: cleanString(attrs.COMMENTS),
+        legislation: cleanString(attrs.AUTHORITY) ?? cleanString(attrs.EPBC),
+        severity,
+        attributes: normalizedAttrs,
+      });
+    }
+
+    const severity: MpaSeverity = matches.some((m) => m.severity === 'restricted')
+      ? 'restricted'
+      : matches.length > 0
+        ? 'caution'
+        : 'none';
+
+    return {
+      status: 'ok',
+      severity,
+      matches,
+    };
+  } catch (err) {
+    if (signal?.aborted) {
+      throw err;
+    }
+    return {
+      status: 'error',
+      severity: 'none',
+      matches: [],
+      error: err instanceof Error ? err.message : '保护区查询失败',
+    };
+  }
+}
+
+export async function inspectMarinePoint(
+  lat: number,
+  lng: number,
+  signal?: AbortSignal
+): Promise<PointInspectionResult> {
+  const [bathymetry, reef, habitat, mpa] = await Promise.all([
+    queryBathymetry(lat, lng, signal),
+    queryReefExtent(lat, lng, signal),
+    querySeamapHabitat(lat, lng, signal),
+    queryMarineProtectedAreas(lat, lng, signal),
+  ]);
+
+  return {
+    lat,
+    lng,
+    queriedAt: Date.now(),
+    bathymetry,
+    reef,
+    habitat,
+    mpa,
+  };
+}
+
+interface ArcGisLegendResponse {
+  layers?: Array<{
+    layerId: number;
+    layerName: string;
+    legend: ArcGisLegendSwatch[];
+  }>;
+}
+
+const legendCache = new Map<string, LayerLegendData>();
+
+export function layerSupportsLegend(layer: MarineLayerConfig): boolean {
+  return layer.protocol === 'arcgis-dynamic' || layer.protocol === 'wms';
+}
+
+export async function fetchLayerLegend(
+  layer: MarineLayerConfig,
+  signal?: AbortSignal
+): Promise<LayerLegendData> {
+  const cached = legendCache.get(layer.id);
+  if (cached) return cached;
+
+  if (layer.protocol === 'wms') {
+    const wmsLayerName = typeof layer.layers === 'string' ? layer.layers : '';
+    const params = new URLSearchParams({
+      service: 'WMS',
+      version: '1.1.1',
+      request: 'GetLegendGraphic',
+      format: 'image/png',
+      transparent: 'true',
+      layer: wmsLayerName,
+    });
+    const legend: LayerLegendData = {
+      kind: 'wms',
+      layerName: layer.name,
+      wmsImageUrl: buildProxiedUrl(`${layer.url}?${params.toString()}`),
+    };
+    legendCache.set(layer.id, legend);
+    return legend;
+  }
+
+  if (layer.protocol === 'arcgis-dynamic') {
+    const data = await fetchJsonViaProxy<ArcGisLegendResponse>(
+      `${layer.url}/legend?f=pjson`,
+      signal
+    );
+
+    const targetIds = Array.isArray(layer.layers) ? layer.layers : [];
+    const matchedLayers = (data.layers ?? []).filter((entry) =>
+      targetIds.length > 0 ? targetIds.includes(entry.layerId) : true
+    );
+
+    const swatches: ArcGisLegendSwatch[] = [];
+    for (const entry of matchedLayers) {
+      for (const item of entry.legend ?? []) {
+        swatches.push({
+          label: item.label ?? '',
+          imageData: item.imageData,
+          contentType: item.contentType || 'image/png',
+          width: item.width,
+          height: item.height,
+        });
+      }
+    }
+
+    const legend: LayerLegendData = {
+      kind: 'arcgis',
+      layerName: matchedLayers[0]?.layerName || layer.name,
+      swatches,
+    };
+    legendCache.set(layer.id, legend);
+    return legend;
+  }
+
+  throw new Error(`Legend not supported for protocol "${layer.protocol}"`);
+}

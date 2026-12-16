@@ -1,0 +1,8 @@
+npm notice run spearchart@0.1.0 start
+npm notice run next start --port 3000
+   ▲ Next.js 15.5.31
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.2:3000
+
+ ✓ Starting...
+ ✓ Ready in 905ms
