@@ -15,7 +15,11 @@ import MapToolbar from '@/components/MapToolbar';
 import WaypointModal from '@/components/WaypointModal';
 import WaypointDrawer from '@/components/WaypointDrawer';
 import OfflineCacheModal from '@/components/OfflineCacheModal';
-import { inspectMarinePoint } from '@/lib/gisQuery';
+import { fetchMarineForecast, inspectMarinePoint } from '@/lib/gisQuery';
+import {
+  generateNearshoreContours,
+  NEARSHORE_CONTOUR_MIN_ZOOM,
+} from '@/lib/nearshoreContours';
 import {
   bulkImportWaypoints,
   createWaypoint,
@@ -33,7 +37,9 @@ import { createWaypointDivIcon, getSpotTypeMeta } from '@/lib/waypointIcons';
 import type {
   LayerRuntimeState,
   MapInteractionMode,
+  MarineForecastResult,
   MeasureSummary,
+  NearshoreContourStatus,
   PointInspectionResult,
   Waypoint,
   WaypointInput,
@@ -215,6 +221,12 @@ export default function MapCanvas() {
     typeof navigator !== 'undefined' ? !navigator.onLine : false
   );
 
+  // Phase 5 Nearshore Contours refs
+  const contourLayerGroupRef = useRef<L.LayerGroup | null>(null);
+  const contourAbortRef = useRef<AbortController | null>(null);
+  const contourDebounceRef = useRef<number | null>(null);
+  const nearshoreContoursEnabledRef = useRef<boolean>(true);
+
   const [viewport, setViewport] = useState({
     lat: DEFAULT_VIEWPORT.center[0],
     lng: DEFAULT_VIEWPORT.center[1],
@@ -238,12 +250,20 @@ export default function MapCanvas() {
     buildInitialLayerStates
   );
 
-  // Phase 2 inspector state
+  // Phase 2 & 5 inspector + marine forecast state
   const [inspectTarget, setInspectTarget] = useState<{ lat: number; lng: number } | null>(
     null
   );
   const [inspectLoading, setInspectLoading] = useState(false);
   const [inspectResult, setInspectResult] = useState<PointInspectionResult | null>(null);
+  const [forecastLoading, setForecastLoading] = useState(false);
+  const [forecastResult, setForecastResult] = useState<MarineForecastResult | null>(null);
+  const [forecastError, setForecastError] = useState<string | null>(null);
+
+  // Phase 5 Nearshore Contours state (enabled by default at Z13+)
+  const [nearshoreContoursEnabled, setNearshoreContoursEnabled] = useState<boolean>(true);
+  const [nearshoreContourStatus, setNearshoreContourStatus] =
+    useState<NearshoreContourStatus>('idle');
 
   // Phase 3 state
   const [mode, setMode] = useState<MapInteractionMode>('inspect');
@@ -639,6 +659,123 @@ export default function MapCanvas() {
     renderMeasureGraphics();
   }, [renderMeasureGraphics]);
 
+  const scheduleNearshoreContourRefresh = useCallback((immediate = false) => {
+    if (contourDebounceRef.current !== null) {
+      window.clearTimeout(contourDebounceRef.current);
+      contourDebounceRef.current = null;
+    }
+
+    const map = mapRef.current;
+    const group = contourLayerGroupRef.current;
+    if (!map || !group || disposedRef.current) return;
+
+    if (!nearshoreContoursEnabledRef.current) {
+      contourAbortRef.current?.abort();
+      contourAbortRef.current = null;
+      group.clearLayers();
+      setNearshoreContourStatus('idle');
+      return;
+    }
+
+    if (map.getZoom() < NEARSHORE_CONTOUR_MIN_ZOOM) {
+      contourAbortRef.current?.abort();
+      contourAbortRef.current = null;
+      group.clearLayers();
+      setNearshoreContourStatus('zoom-low');
+      return;
+    }
+
+    const run = () => {
+      contourDebounceRef.current = null;
+      const activeMap = mapRef.current;
+      const activeGroup = contourLayerGroupRef.current;
+      if (
+        !activeMap ||
+        !activeGroup ||
+        disposedRef.current ||
+        !nearshoreContoursEnabledRef.current
+      ) {
+        return;
+      }
+
+      if (activeMap.getZoom() < NEARSHORE_CONTOUR_MIN_ZOOM) {
+        activeGroup.clearLayers();
+        setNearshoreContourStatus('zoom-low');
+        return;
+      }
+
+      contourAbortRef.current?.abort();
+      const controller = new AbortController();
+      contourAbortRef.current = controller;
+      setNearshoreContourStatus('loading');
+
+      generateNearshoreContours(activeMap.getBounds(), activeMap.getSize(), controller.signal)
+        .then((bands) => {
+          if (controller.signal.aborted || disposedRef.current) return;
+          activeGroup.clearLayers();
+
+          const paneName = 'spearchart-pane-nearshore-contours';
+          for (const band of bands) {
+            for (const latlngs of band.polylines) {
+              // Dark halo casing for crisp legibility over imagery & DEM
+              L.polyline(latlngs, {
+                color: '#020617',
+                weight: band.spec.weight + 2.2,
+                opacity: 0.72,
+                interactive: false,
+                pane: paneName,
+              }).addTo(activeGroup);
+
+              // High-contrast colored depth contour
+              L.polyline(latlngs, {
+                color: band.spec.color,
+                weight: band.spec.weight,
+                opacity: 0.95,
+                interactive: false,
+                pane: paneName,
+              }).addTo(activeGroup);
+            }
+
+            // Depth numeric pill labels (5m, 10m, 15m, 20m, 30m)
+            for (const pos of band.labels) {
+              L.marker([pos.lat, pos.lng], {
+                icon: L.divIcon({
+                  className: 'spearchart-contour-label',
+                  html: `<span class="spearchart-contour-pill" style="color:${band.spec.color}">${band.spec.label}</span>`,
+                  iconSize: [0, 0],
+                  iconAnchor: [0, 0],
+                }),
+                interactive: false,
+                pane: paneName,
+              }).addTo(activeGroup);
+            }
+          }
+
+          setNearshoreContourStatus('ready');
+        })
+        .catch((err) => {
+          if (controller.signal.aborted || disposedRef.current) return;
+          console.warn('[SpearChart] Nearshore contours generation failed:', err);
+          setNearshoreContourStatus('error');
+        });
+    };
+
+    if (immediate) {
+      run();
+    } else {
+      contourDebounceRef.current = window.setTimeout(run, 320);
+    }
+  }, []);
+
+  const handleToggleNearshoreContours = useCallback(
+    (enabled: boolean) => {
+      nearshoreContoursEnabledRef.current = enabled;
+      setNearshoreContoursEnabled(enabled);
+      scheduleNearshoreContourRefresh(true);
+    },
+    [scheduleNearshoreContourRefresh]
+  );
+
   const handlePointInspect = useCallback((lat: number, lng: number) => {
     const map = mapRef.current;
     if (!map) return;
@@ -662,6 +799,9 @@ export default function MapCanvas() {
     setInspectTarget({ lat, lng });
     setInspectLoading(true);
     setInspectResult(null);
+    setForecastLoading(true);
+    setForecastResult(null);
+    setForecastError(null);
 
     inspectMarinePoint(lat, lng, controller.signal)
       .then((res) => {
@@ -673,6 +813,19 @@ export default function MapCanvas() {
         if (controller.signal.aborted || disposedRef.current) return;
         console.error('[SpearChart] Point inspection failed:', err);
         setInspectLoading(false);
+      });
+
+    fetchMarineForecast(lat, lng, controller.signal)
+      .then((fc) => {
+        if (controller.signal.aborted || disposedRef.current) return;
+        setForecastResult(fc);
+        setForecastLoading(false);
+      })
+      .catch((err) => {
+        if (controller.signal.aborted || disposedRef.current) return;
+        console.error('[SpearChart] Marine forecast failed:', err);
+        setForecastError(err instanceof Error ? err.message : '海况查询失败');
+        setForecastLoading(false);
       });
   }, []);
 
@@ -686,6 +839,9 @@ export default function MapCanvas() {
     setInspectTarget(null);
     setInspectResult(null);
     setInspectLoading(false);
+    setForecastResult(null);
+    setForecastLoading(false);
+    setForecastError(null);
   }, []);
 
   const handleChangeMode = useCallback((nextMode: MapInteractionMode) => {
@@ -895,6 +1051,15 @@ export default function MapCanvas() {
     measureLayerGroupRef.current = L.layerGroup().addTo(map);
     gpsLayerGroupRef.current = L.layerGroup().addTo(map);
 
+    // Phase 5: Dedicated pane for nearshore Marching Squares bathymetric contours
+    let contourPane = map.getPane('spearchart-pane-nearshore-contours');
+    if (!contourPane) {
+      contourPane = map.createPane('spearchart-pane-nearshore-contours');
+      contourPane.style.zIndex = '229';
+      contourPane.style.pointerEvents = 'none';
+    }
+    contourLayerGroupRef.current = L.layerGroup().addTo(map);
+
     const syncViewport = () => {
       if (disposedRef.current) return;
       const center = map.getCenter();
@@ -910,6 +1075,7 @@ export default function MapCanvas() {
         east: b.getEast(),
         west: b.getWest(),
       });
+      scheduleNearshoreContourRefresh(false);
     };
 
     // Load offline cache stats FIRST so cached layers immediately bind IndexedDB tiles on mount
@@ -990,6 +1156,11 @@ export default function MapCanvas() {
     return () => {
       disposedRef.current = true;
       inspectAbortRef.current?.abort();
+      contourAbortRef.current?.abort();
+      if (contourDebounceRef.current !== null) {
+        window.clearTimeout(contourDebounceRef.current);
+        contourDebounceRef.current = null;
+      }
       if (
         gpsWatchIdRef.current !== null &&
         typeof navigator !== 'undefined' &&
@@ -1006,6 +1177,8 @@ export default function MapCanvas() {
         map.removeLayer(probeMarkerRef.current);
         probeMarkerRef.current = null;
       }
+      contourLayerGroupRef.current?.clearLayers();
+      contourLayerGroupRef.current = null;
       waypointLayerGroupRef.current?.clearLayers();
       waypointLayerGroupRef.current = null;
       waypointMarkers.clear();
@@ -1022,7 +1195,13 @@ export default function MapCanvas() {
       map.remove();
       mapRef.current = null;
     };
-  }, [handlePointInspect, mountLayerByConfig, refreshWaypoints, renderMeasureGraphics]);
+  }, [
+    handlePointInspect,
+    mountLayerByConfig,
+    refreshWaypoints,
+    renderMeasureGraphics,
+    scheduleNearshoreContourRefresh,
+  ]);
 
   return (
     <div className="relative h-full w-full">
@@ -1057,11 +1236,14 @@ export default function MapCanvas() {
         onClearMeasure={handleClearMeasure}
       />
 
-      {/* Phase 2 & 4: Collapsible Layer Control Panel (Bottom Sheet on mobile) */}
+      {/* Phase 2, 4 & 5: Collapsible Layer Control Panel (Bottom Sheet on mobile) */}
       <LayerControlPanel
         viewport={viewport}
         activeBasemapId={activeBasemapId}
         layerStates={layerStates}
+        nearshoreContoursEnabled={nearshoreContoursEnabled}
+        nearshoreContourStatus={nearshoreContourStatus}
+        onToggleNearshoreContours={handleToggleNearshoreContours}
         onSelectBasemap={handleSelectBasemap}
         onToggleLayer={handleToggleLayer}
         onChangeOpacity={handleChangeOpacity}
@@ -1114,12 +1296,15 @@ export default function MapCanvas() {
         </button>
       </div>
 
-      {/* Phase 2: Floating Point Inspector Card (Bottom Sheet on mobile) */}
+      {/* Phase 2 & 5: Floating Point Inspector Card (Bottom Sheet on mobile) */}
       {inspectTarget && !drawerOpen && (
         <PointInspectorCard
           target={inspectTarget}
           loading={inspectLoading}
           result={inspectResult}
+          forecastLoading={forecastLoading}
+          forecast={forecastResult}
+          forecastError={forecastError}
           onSaveAsWaypoint={() => {
             setWaypointModalState({
               lat: inspectTarget.lat,

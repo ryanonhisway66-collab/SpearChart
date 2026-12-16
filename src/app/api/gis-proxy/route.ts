@@ -12,6 +12,8 @@ const ALLOWED_DOMAINS = new Set<string>([
   'warehouse.ausseabed.gov.au',
   'services.arcgisonline.com',
   'tiles.openseamap.org',
+  'geoserver-123.aodn.org.au',
+  'thredds.aodn.org.au',
 ]);
 
 const CORS_HEADERS: Record<string, string> = {

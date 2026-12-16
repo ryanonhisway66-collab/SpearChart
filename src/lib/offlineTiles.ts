@@ -212,9 +212,10 @@ export async function downloadViewportOfflinePack(params: {
         }
 
         const upstream = buildTileUpstreamUrl(layer, coord.z, coord.x, coord.y);
-        // Always route through /api/gis-proxy when downloading blobs into IndexedDB
+        // Always route external URLs through /api/gis-proxy when downloading blobs into IndexedDB
         // so CORS headers are guaranteed and binaries are safely readable.
-        const res = await fetch(buildProxiedUrl(upstream), { signal });
+        const fetchTarget = upstream.startsWith('/') ? upstream : buildProxiedUrl(upstream);
+        const res = await fetch(fetchTarget, { signal });
         if (!res.ok) {
           progress.failed += 1;
         } else {
@@ -320,7 +321,9 @@ export function createOfflineAwareTileLayer(
         }
 
         const upstream = buildTileUpstreamUrl(config, z, coords.x, coords.y);
-        const targetUrl = options.useProxy ? buildProxiedUrl(upstream) : upstream;
+        const isLocalApi = upstream.startsWith('/');
+        const targetUrl =
+          isLocalApi || !options.useProxy ? upstream : buildProxiedUrl(upstream);
 
         tile.onload = () => finish(undefined);
         tile.onerror = () => {
@@ -329,12 +332,15 @@ export function createOfflineAwareTileLayer(
           finish(new Error(`Tile load failed: ${targetUrl}`));
         };
 
-        // Timeout fallback (7s) for flaky coastal signal
-        timeoutId = window.setTimeout(() => {
-          if (settled) return;
-          tile.src = TRANSPARENT_PIXEL;
-          finish(new Error(`Tile timeout: ${targetUrl}`));
-        }, 7000);
+        // Timeout fallback (14s for satellite WMS proxies, 7s for standard tiles)
+        timeoutId = window.setTimeout(
+          () => {
+            if (settled) return;
+            tile.src = TRANSPARENT_PIXEL;
+            finish(new Error(`Tile timeout: ${targetUrl}`));
+          },
+          isLocalApi ? 14000 : 7000
+        );
 
         tile.src = targetUrl;
       };

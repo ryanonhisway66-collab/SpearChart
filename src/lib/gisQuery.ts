@@ -4,6 +4,7 @@ import type {
   BathymetryQueryResult,
   HabitatQueryResult,
   LayerLegendData,
+  MarineForecastResult,
   MpaMatch,
   MpaQueryResult,
   MpaSeverity,
@@ -476,10 +477,11 @@ export async function fetchLayerLegend(
       transparent: 'true',
       layer: wmsLayerName,
     });
+    const rawLegendUrl = `${layer.url}?${params.toString()}`;
     const legend: LayerLegendData = {
       kind: 'wms',
       layerName: layer.name,
-      wmsImageUrl: buildProxiedUrl(`${layer.url}?${params.toString()}`),
+      wmsImageUrl: layer.url.startsWith('/') ? rawLegendUrl : buildProxiedUrl(rawLegendUrl),
     };
     legendCache.set(layer.id, legend);
     return legend;
@@ -520,3 +522,33 @@ export async function fetchLayerLegend(
 
   throw new Error(`Legend not supported for protocol "${layer.protocol}"`);
 }
+
+export async function fetchMarineForecast(
+  lat: number,
+  lng: number,
+  signal?: AbortSignal
+): Promise<MarineForecastResult> {
+  const params = new URLSearchParams({
+    lat: lat.toFixed(5),
+    lng: lng.toFixed(5),
+  });
+  const res = await fetch(`/api/marine-forecast?${params.toString()}`, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal,
+  });
+
+  if (!res.ok) {
+    let detail = `HTTP ${res.status}`;
+    try {
+      const errBody = (await res.json()) as { error?: string };
+      if (errBody.error) detail = errBody.error;
+    } catch {
+      // ignore json parse failure
+    }
+    throw new Error(detail);
+  }
+
+  return (await res.json()) as MarineForecastResult;
+}
+

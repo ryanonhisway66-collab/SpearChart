@@ -3,11 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import {
+  Activity,
   Anchor,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   Compass,
+  Eye,
   Layers,
   Map as MapIcon,
   Mountain,
@@ -21,12 +23,23 @@ import {
 } from 'lucide-react';
 import { MARINE_LAYERS, type MarineLayerConfig } from '@/config/layers';
 import { fetchLayerLegend, layerSupportsLegend } from '@/lib/gisQuery';
-import type { LayerLegendData, LayerRuntimeState } from '@/types/marine';
+import {
+  NEARSHORE_CONTOUR_LEVELS,
+  NEARSHORE_CONTOUR_MIN_ZOOM,
+} from '@/lib/nearshoreContours';
+import type {
+  LayerLegendData,
+  LayerRuntimeState,
+  NearshoreContourStatus,
+} from '@/types/marine';
 
 interface LayerControlPanelProps {
   viewport: { lat: number; lng: number; zoom: number };
   activeBasemapId: string;
   layerStates: Record<string, LayerRuntimeState>;
+  nearshoreContoursEnabled: boolean;
+  nearshoreContourStatus: NearshoreContourStatus;
+  onToggleNearshoreContours: (enabled: boolean) => void;
   onSelectBasemap: (basemapId: string) => void;
   onToggleLayer: (layerId: string, visible: boolean) => void;
   onChangeOpacity: (layerId: string, opacity: number) => void;
@@ -43,6 +56,18 @@ const OVERLAY_GROUPS: Array<{
     title: '海底地形',
     icon: Waves,
     accent: 'text-cyan-400',
+  },
+  {
+    category: 'contours',
+    title: '等深线参考',
+    icon: Activity,
+    accent: 'text-teal-300',
+  },
+  {
+    category: 'ocean_color',
+    title: '卫星水色 / 海温',
+    icon: Eye,
+    accent: 'text-indigo-300',
   },
   {
     category: 'habitat',
@@ -218,6 +243,9 @@ export default function LayerControlPanel({
   viewport,
   activeBasemapId,
   layerStates,
+  nearshoreContoursEnabled,
+  nearshoreContourStatus,
+  onToggleNearshoreContours,
   onSelectBasemap,
   onToggleLayer,
   onChangeOpacity,
@@ -236,9 +264,9 @@ export default function LayerControlPanel({
   }, [collapsed]);
 
   const basemaps = MARINE_LAYERS.filter((l) => l.category === 'basemap');
-  const activeOverlayCount = MARINE_LAYERS.filter(
-    (l) => l.category !== 'basemap' && layerStates[l.id]?.visible
-  ).length;
+  const activeOverlayCount =
+    MARINE_LAYERS.filter((l) => l.category !== 'basemap' && layerStates[l.id]?.visible).length +
+    (nearshoreContoursEnabled ? 1 : 0);
 
   const toggleLegend = (layerId: string) => {
     setOpenLegends((prev) => ({ ...prev, [layerId]: !prev[layerId] }));
@@ -411,6 +439,7 @@ export default function LayerControlPanel({
                           <label className="flex cursor-pointer items-center gap-2 min-w-0 flex-1">
                             <input
                               type="checkbox"
+                              data-testid={`layer-toggle-${layer.id}`}
                               checked={isVisible}
                               onChange={(e) => onToggleLayer(layer.id, e.target.checked)}
                               className="h-3.5 w-3.5 shrink-0 rounded accent-cyan-400 cursor-pointer"
@@ -426,6 +455,12 @@ export default function LayerControlPanel({
                           </label>
                           <StatusPill state={state} />
                         </div>
+
+                        {layer.description && (
+                          <p className="mt-1 pl-5 text-[10px] leading-snug text-slate-400">
+                            {layer.description}
+                          </p>
+                        )}
 
                         {/* Opacity slider + Legend button */}
                         <div className="mt-2 flex items-center gap-2">
@@ -472,6 +507,83 @@ export default function LayerControlPanel({
                       </div>
                     );
                   })}
+
+                  {/* Nearshore Bathymetric Contours Enhancement Switch (Z13+ Marching Squares) */}
+                  {group.category === 'contours' && (
+                    <div
+                      data-testid="nearshore-contours-card"
+                      className={`rounded-xl border px-3 py-2.5 transition ${
+                        nearshoreContoursEnabled
+                          ? 'border-teal-500/50 bg-teal-950/25'
+                          : 'border-slate-800/70 bg-slate-900/35'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <label className="flex cursor-pointer items-center gap-2 min-w-0 flex-1">
+                          <input
+                            type="checkbox"
+                            data-testid="nearshore-contours-toggle"
+                            checked={nearshoreContoursEnabled}
+                            onChange={(e) => onToggleNearshoreContours(e.target.checked)}
+                            className="h-3.5 w-3.5 shrink-0 rounded accent-teal-400 cursor-pointer"
+                          />
+                          <span
+                            className={`truncate text-xs font-medium ${
+                              nearshoreContoursEnabled ? 'text-slate-100' : 'text-slate-400'
+                            }`}
+                          >
+                            近岸等深线增强 (5m/10m/15m/20m/30m)
+                          </span>
+                        </label>
+                        {nearshoreContoursEnabled && (
+                          <span
+                            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${
+                              nearshoreContourStatus === 'loading'
+                                ? 'bg-amber-500/15 text-amber-300'
+                                : nearshoreContourStatus === 'ready'
+                                  ? 'bg-emerald-500/15 text-emerald-300'
+                                  : nearshoreContourStatus === 'zoom-low'
+                                    ? 'bg-slate-700/70 text-slate-300'
+                                    : nearshoreContourStatus === 'error'
+                                      ? 'bg-rose-500/15 text-rose-300'
+                                      : 'bg-slate-800 text-slate-400'
+                            }`}
+                          >
+                            {nearshoreContourStatus === 'loading' && (
+                              <RefreshCw className="h-2.5 w-2.5 animate-spin" />
+                            )}
+                            {nearshoreContourStatus === 'loading'
+                              ? '采样中'
+                              : nearshoreContourStatus === 'ready'
+                                ? '已生成'
+                                : nearshoreContourStatus === 'zoom-low'
+                                  ? `需 Z${NEARSHORE_CONTOUR_MIN_ZOOM}+`
+                                  : nearshoreContourStatus === 'error'
+                                    ? '异常'
+                                    : '待命'}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1 pl-5 text-[10px] leading-snug text-slate-400">
+                        缩放 ≥ Z{NEARSHORE_CONTOUR_MIN_ZOOM} 时实时采样 NSW 5m LiDAR 并绘制带深度标注等深线
+                      </p>
+                      <div className="mt-2 flex flex-wrap items-center gap-1 pl-5">
+                        {NEARSHORE_CONTOUR_LEVELS.map((lv) => (
+                          <span
+                            key={lv.depthM}
+                            className="inline-flex items-center gap-1 rounded-full border border-slate-700/80 bg-slate-950/80 px-1.5 py-0.5 font-mono text-[9.5px] font-semibold"
+                            style={{ color: lv.color }}
+                          >
+                            <span
+                              className="h-1.5 w-1.5 rounded-full"
+                              style={{ backgroundColor: lv.color }}
+                            />
+                            {lv.label}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </section>
             );
@@ -481,7 +593,7 @@ export default function LayerControlPanel({
         {/* Click hint footer inside panel */}
         <div className="flex items-center gap-2 rounded-xl border border-cyan-500/20 bg-cyan-950/25 px-3 py-2 text-[11px] text-cyan-200/90">
           <Compass className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
-          <span>单击地图任意海域即可探查实时水深、底质、岩礁与禁渔区状态</span>
+          <span>单击地图任意海域即可探查实时水深、能见度、海况潮汐与禁渔区状态</span>
         </div>
       </div>
     </aside>

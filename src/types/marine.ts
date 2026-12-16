@@ -103,3 +103,91 @@ export interface MeasureSummary {
   finished: boolean;
 }
 
+export type NearshoreContourStatus = 'idle' | 'zoom-low' | 'loading' | 'ready' | 'error';
+
+export type TideState = 'incoming' | 'outgoing' | 'slack';
+
+export interface TideExtremum {
+  type: 'high' | 'low';
+  time: string;
+  heightM: number;
+}
+
+export interface TidePoint {
+  time: string;
+  heightM: number;
+}
+
+export interface TideForecastSummary {
+  state: TideState;
+  stateLabel: string;
+  currentHeightM: number | null;
+  phaseProgress: number; // 0..1 within current rising/falling leg
+  nextExtrema: TideExtremum[];
+  sparkline: TidePoint[];
+  minHeightM: number;
+  maxHeightM: number;
+}
+
+export type VisibilityGrade = '极差' | '较差' | '中等' | '良好' | '清澈';
+
+export interface VisibilityFactor {
+  id: 'rain72h' | 'wave48h' | 'tidePhase' | 'wind';
+  label: string;
+  weightPct: number;
+  score: number;
+  valueText: string;
+  reasonTag: string;
+  impact: 'positive' | 'neutral' | 'negative';
+}
+
+export interface VisibilityEstimate {
+  score: number; // 0-100
+  grade: VisibilityGrade;
+  rangeMeters: string;
+  summary: string;
+  factors: VisibilityFactor[];
+}
+
+export interface WaveComponent {
+  heightM: number | null;
+  periodS: number | null;
+  directionDeg: number | null;
+  directionCompass: string | null;
+}
+
+export interface MarineForecastResult {
+  lat: number;
+  lng: number;
+  timezone: string;
+  updatedAt: string;
+  cached?: boolean;
+  current: {
+    time: string;
+    windSpeedKn: number | null;
+    windSpeedKmh: number | null;
+    windGustsKn: number | null;
+    windGustsKmh: number | null;
+    windDirectionDeg: number | null;
+    windDirectionCompass: string | null;
+    precipitationMm: number | null;
+    wave: WaveComponent;
+    primarySwell: WaveComponent;
+    secondarySwell: WaveComponent;
+    currentVelocityKn: number | null;
+    currentVelocityMs: number | null;
+    currentDirectionDeg: number | null;
+    currentDirectionCompass: string | null;
+    seaSurfaceTempC: number | null;
+    seaLevelMslM: number | null;
+  };
+  history: {
+    rainPast72hMm: number;
+    maxWavePast48hM: number | null;
+    peakSwellPeriodPast48hS: number | null;
+  };
+  tide: TideForecastSummary;
+  visibilityEstimate: VisibilityEstimate;
+}
+
+

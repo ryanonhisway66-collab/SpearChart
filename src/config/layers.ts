@@ -1,9 +1,18 @@
 export type LayerProtocol = 'arcgis-tiled' | 'arcgis-dynamic' | 'wms' | 'xyz';
 
+export type MarineLayerCategory =
+  | 'basemap'
+  | 'bathymetry'
+  | 'contours'
+  | 'ocean_color'
+  | 'habitat'
+  | 'regulation'
+  | 'navigation';
+
 export interface MarineLayerConfig {
   id: string;
   name: string;
-  category: 'basemap' | 'bathymetry' | 'habitat' | 'regulation' | 'navigation';
+  category: MarineLayerCategory;
   protocol: LayerProtocol;
   url: string;
   layers?: number[] | string;
@@ -12,6 +21,7 @@ export interface MarineLayerConfig {
   zIndex: number;
   queryable?: boolean;
   useProxy?: boolean;
+  description?: string;
   attribution: string;
 }
 
@@ -68,6 +78,57 @@ export const MARINE_LAYERS: MarineLayerConfig[] = [
     zIndex: 25,
     queryable: false,
     attribution: '© NSW DPE Marine Bathymetry',
+  },
+  {
+    id: 'esri_ocean_reference',
+    name: 'Esri 外海等深线与海图注记 (Ocean Reference)',
+    category: 'contours',
+    protocol: 'arcgis-tiled',
+    url: 'https://services.arcgisonline.com/arcgis/rest/services/Ocean/World_Ocean_Reference/MapServer',
+    defaultVisible: true,
+    defaultOpacity: 0.85,
+    zIndex: 28,
+    description: '官方外海带标注等深线与海底地貌参考层',
+    attribution: '© Esri World Ocean Reference',
+  },
+  {
+    id: 'aodn_viirs_k490',
+    name: 'NOAA-20 VIIRS 漫衰减系数 K490（清澈度）',
+    category: 'ocean_color',
+    protocol: 'wms',
+    url: '/api/aodn-wms',
+    layers: 'noaa20_k490',
+    defaultVisible: false,
+    defaultOpacity: 0.65,
+    zIndex: 22,
+    description: '卫星水色/清水团参考（值越低透光越好），多云时局部空白',
+    attribution: '© IMOS / AODN (NOAA-20 VIIRS 1d)',
+  },
+  {
+    id: 'aodn_viirs_chla',
+    name: 'NOAA-20 VIIRS 叶绿素 Chl-a（水色）',
+    category: 'ocean_color',
+    protocol: 'wms',
+    url: '/api/aodn-wms',
+    layers: 'noaa20_chl_oci',
+    defaultVisible: false,
+    defaultOpacity: 0.65,
+    zIndex: 23,
+    description: '卫星水色/清水团参考（低叶绿素偏向蓝清水团），多云时局部空白',
+    attribution: '© IMOS / AODN (NOAA-20 VIIRS 1d)',
+  },
+  {
+    id: 'aodn_ghrsst_sst',
+    name: 'IMOS 多星融合海表温度 (1日 SST)',
+    category: 'ocean_color',
+    protocol: 'wms',
+    url: '/api/aodn-wms',
+    layers: 'ghrsst_l3s_sst',
+    defaultVisible: false,
+    defaultOpacity: 0.6,
+    zIndex: 24,
+    description: '卫星水色/清水团参考（含 NOAA-20/VIIRS 锋面海温），多云时局部空白',
+    attribution: '© IMOS / AODN (GHRSST L3S 1d)',
   },
   {
     id: 'nsw_reef',
