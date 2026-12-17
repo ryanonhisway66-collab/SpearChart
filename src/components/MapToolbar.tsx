@@ -1,23 +1,32 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import {
   Bookmark,
   Check,
   CloudDownload,
   Crosshair,
+  Loader2,
+  MapPin,
   MapPinPlus,
   Ruler,
+  Search,
   Trash2,
   Undo2,
   WifiOff,
+  X,
 } from 'lucide-react';
 import {
   formatDistanceNM,
   formatDistanceShortMeters,
 } from '@/lib/gpxUtils';
-import type { MapInteractionMode, MeasureSummary } from '@/types/marine';
+import { searchAustralianPlaces } from '@/lib/gisQuery';
+import type {
+  MapInteractionMode,
+  MeasureSummary,
+  PlaceSearchResult,
+} from '@/types/marine';
 
 interface MapToolbarProps {
   mode: MapInteractionMode;
@@ -32,6 +41,7 @@ interface MapToolbarProps {
   onUndoMeasurePoint: () => void;
   onFinishMeasure: () => void;
   onClearMeasure: () => void;
+  onSelectSearchResult: (result: PlaceSearchResult) => void;
 }
 
 export default function MapToolbar({
@@ -47,8 +57,17 @@ export default function MapToolbar({
   onUndoMeasurePoint,
   onFinishMeasure,
   onClearMeasure,
+  onSelectSearchResult,
 }: MapToolbarProps) {
   const toolbarRef = useRef<HTMLDivElement | null>(null);
+  const searchBoxRef = useRef<HTMLDivElement | null>(null);
+  const searchAbortRef = useRef<AbortController | null>(null);
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [searchError, setSearchError] = useState('');
+  const [searchResults, setSearchResults] = useState<PlaceSearchResult[]>([]);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   useEffect(() => {
     const el = toolbarRef.current;
@@ -56,6 +75,85 @@ export default function MapToolbar({
     L.DomEvent.disableClickPropagation(el);
     L.DomEvent.disableScrollPropagation(el);
   }, []);
+
+  // Close search dropdown on outside click
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
+
+  // 400ms debounced Nominatim search (Australia prioritized)
+  useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (trimmed.length < 2) {
+      searchAbortRef.current?.abort();
+      searchAbortRef.current = null;
+      setSearchResults([]);
+      setSearchError('');
+      setSearchLoading(false);
+      return;
+    }
+
+    if (isOffline) {
+      setSearchResults([]);
+      setSearchError('离线模式暂不可用在线地名搜索');
+      setSearchLoading(false);
+      setDropdownOpen(true);
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      searchAbortRef.current?.abort();
+      const controller = new AbortController();
+      searchAbortRef.current = controller;
+
+      setSearchLoading(true);
+      setSearchError('');
+      setDropdownOpen(true);
+
+      searchAustralianPlaces(trimmed, controller.signal)
+        .then((items) => {
+          if (controller.signal.aborted) return;
+          setSearchResults(items);
+          setSearchLoading(false);
+        })
+        .catch((err) => {
+          if (controller.signal.aborted) return;
+          setSearchError(err instanceof Error ? err.message : '搜索服务暂不可用');
+          setSearchResults([]);
+          setSearchLoading(false);
+        });
+    }, 400);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [searchQuery, isOffline]);
+
+  useEffect(() => {
+    return () => {
+      searchAbortRef.current?.abort();
+    };
+  }, []);
+
+  const handlePickResult = (item: PlaceSearchResult) => {
+    setSearchQuery(item.shortName);
+    setDropdownOpen(false);
+    onSelectSearchResult(item);
+  };
+
+  const handleClearSearch = () => {
+    searchAbortRef.current?.abort();
+    setSearchQuery('');
+    setSearchResults([]);
+    setSearchError('');
+    setDropdownOpen(false);
+  };
 
   const lastSegment =
     measure.segmentMeters.length > 0
@@ -169,6 +267,114 @@ export default function MapToolbar({
             </span>
           )}
         </button>
+      </div>
+
+      {/* Phase 6: Lightweight Australian Place / Beach Search Bar (Nominatim, 400ms debounce) */}
+      <div
+        ref={searchBoxRef}
+        className="relative w-full max-w-[330px] md:w-[340px]"
+      >
+        <div className="flex items-center gap-2 rounded-xl border border-slate-700/75 bg-slate-950/90 px-2.5 py-1.5 shadow-xl backdrop-blur-xl focus-within:border-cyan-400/70 focus-within:ring-1 focus-within:ring-cyan-400/35">
+          {searchLoading ? (
+            <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-cyan-400" />
+          ) : (
+            <Search className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+          )}
+          <input
+            type="text"
+            data-testid="place-search-input"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onFocus={() => {
+              if (searchResults.length > 0 || searchError) {
+                setDropdownOpen(true);
+              }
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') {
+                setDropdownOpen(false);
+              } else if (e.key === 'Enter' && searchResults.length > 0) {
+                e.preventDefault();
+                handlePickResult(searchResults[0]);
+              }
+            }}
+            placeholder="搜索澳洲地名 / 海滩（如 Mooloolaba, Noosa Heads）"
+            aria-label="搜索澳洲地名或海滩"
+            className="w-full bg-transparent text-xs text-slate-100 placeholder:text-slate-400 focus:outline-none"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={handleClearSearch}
+              aria-label="清除搜索"
+              className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-slate-400 hover:bg-slate-800 hover:text-slate-100"
+            >
+              <X className="h-3 w-3" />
+            </button>
+          )}
+        </div>
+
+        {/* Search Results Dropdown */}
+        {dropdownOpen && (searchLoading || searchError || searchResults.length > 0 || searchQuery.trim().length >= 2) && (
+          <div
+            data-testid="place-search-results"
+            className="spearchart-scroll absolute left-0 right-0 top-full mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-slate-700/80 bg-slate-950/96 p-1 shadow-2xl backdrop-blur-xl"
+          >
+            {searchLoading ? (
+              <div className="flex items-center gap-2 px-3 py-2.5 text-xs text-slate-400">
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-cyan-400" />
+                <span>正在搜索澳洲地名与海滩...</span>
+              </div>
+            ) : searchError ? (
+              <div className="px-3 py-2 text-xs text-rose-300">{searchError}</div>
+            ) : searchResults.length === 0 ? (
+              <div className="px-3 py-2 text-xs text-slate-400">
+                未找到匹配的澳洲地点，请尝试英文拼写（如 Noosa Heads）
+              </div>
+            ) : (
+              <ul className="space-y-0.5">
+                {searchResults.map((item) => {
+                  const isQld = item.displayName.toLowerCase().includes('queensland');
+                  const isNsw = item.displayName.toLowerCase().includes('new south wales');
+                  return (
+                    <li key={item.placeId}>
+                      <button
+                        type="button"
+                        data-testid="place-search-result-item"
+                        onClick={() => handlePickResult(item)}
+                        className="flex w-full items-start gap-2 rounded-lg px-2.5 py-2 text-left transition hover:bg-cyan-500/15"
+                      >
+                        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className="truncate text-xs font-medium text-slate-100">
+                              {item.shortName}
+                            </span>
+                            {isQld && (
+                              <span className="shrink-0 rounded bg-emerald-500/20 px-1 py-0.2 text-[9px] font-semibold text-emerald-300">
+                                QLD
+                              </span>
+                            )}
+                            {isNsw && (
+                              <span className="shrink-0 rounded bg-sky-500/20 px-1 py-0.2 text-[9px] font-semibold text-sky-300">
+                                NSW
+                              </span>
+                            )}
+                          </div>
+                          {item.subtitle && (
+                            <p className="truncate text-[10px] text-slate-400">
+                              {item.subtitle}
+                            </p>
+                          )}
+                        </div>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Offline Status Pill */}

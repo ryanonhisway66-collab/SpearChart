@@ -12,16 +12,23 @@ import {
   Eye,
   Layers,
   Map as MapIcon,
+  MapPin,
   Mountain,
   Navigation,
   RefreshCw,
   ShieldAlert,
+  Type,
   Waves,
   AlertTriangle,
   CheckCircle2,
   ListFilter,
 } from 'lucide-react';
-import { MARINE_LAYERS, type MarineLayerConfig } from '@/config/layers';
+import {
+  MARINE_LAYERS,
+  REGION_PRESETS,
+  type MarineLayerConfig,
+  type RegionPreset,
+} from '@/config/layers';
 import { fetchLayerLegend, layerSupportsLegend } from '@/lib/gisQuery';
 import {
   NEARSHORE_CONTOUR_LEVELS,
@@ -35,10 +42,12 @@ import type {
 
 interface LayerControlPanelProps {
   viewport: { lat: number; lng: number; zoom: number };
+  activeRegionId: string;
   activeBasemapId: string;
   layerStates: Record<string, LayerRuntimeState>;
   nearshoreContoursEnabled: boolean;
   nearshoreContourStatus: NearshoreContourStatus;
+  onSelectRegion: (preset: RegionPreset) => void;
   onToggleNearshoreContours: (enabled: boolean) => void;
   onSelectBasemap: (basemapId: string) => void;
   onToggleLayer: (layerId: string, visible: boolean) => void;
@@ -51,6 +60,12 @@ const OVERLAY_GROUPS: Array<{
   icon: typeof Waves;
   accent: string;
 }> = [
+  {
+    category: 'labels',
+    title: '地名与街道标注',
+    icon: Type,
+    accent: 'text-sky-300',
+  },
   {
     category: 'bathymetry',
     title: '海底地形',
@@ -71,7 +86,7 @@ const OVERLAY_GROUPS: Array<{
   },
   {
     category: 'habitat',
-    title: '海底底质',
+    title: '海底底质 / 礁区',
     icon: Mountain,
     accent: 'text-emerald-400',
   },
@@ -88,6 +103,29 @@ const OVERLAY_GROUPS: Array<{
     accent: 'text-amber-400',
   },
 ];
+
+function RegionBadge({ region }: { region?: MarineLayerConfig['region'] }) {
+  if (!region || region === 'global') return null;
+  if (region === 'qld') {
+    return (
+      <span className="shrink-0 rounded bg-emerald-500/15 px-1 py-0.2 text-[9px] font-semibold text-emerald-300">
+        QLD
+      </span>
+    );
+  }
+  if (region === 'nsw') {
+    return (
+      <span className="shrink-0 rounded bg-sky-500/15 px-1 py-0.2 text-[9px] font-semibold text-sky-300">
+        NSW
+      </span>
+    );
+  }
+  return (
+    <span className="shrink-0 rounded bg-slate-700/80 px-1 py-0.2 text-[9px] font-medium text-slate-300">
+      全澳
+    </span>
+  );
+}
 
 function LegendDrawer({ layer }: { layer: MarineLayerConfig }) {
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -162,7 +200,6 @@ function LegendDrawer({ layer }: { layer: MarineLayerConfig }) {
   }
 
   const swatches = legend.swatches ?? [];
-  // Detect continuous color-ramp legends (e.g. High / "" / Low)
   const isContinuousRamp =
     swatches.length === 3 &&
     swatches[1]?.label.trim() === '' &&
@@ -206,7 +243,7 @@ function StatusPill({ state }: { state?: LayerRuntimeState }) {
 
   if (state.status === 'loading') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-300">
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-300">
         <RefreshCw className="h-2.5 w-2.5 animate-spin" />
         加载中
       </span>
@@ -214,7 +251,7 @@ function StatusPill({ state }: { state?: LayerRuntimeState }) {
   }
   if (state.status === 'loaded') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">
         <CheckCircle2 className="h-2.5 w-2.5" />
         直连
       </span>
@@ -222,7 +259,7 @@ function StatusPill({ state }: { state?: LayerRuntimeState }) {
   }
   if (state.status === 'proxied') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-cyan-500/15 px-1.5 py-0.5 text-[10px] font-medium text-cyan-300">
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-cyan-500/15 px-1.5 py-0.5 text-[10px] font-medium text-cyan-300">
         <CheckCircle2 className="h-2.5 w-2.5" />
         代理
       </span>
@@ -230,21 +267,27 @@ function StatusPill({ state }: { state?: LayerRuntimeState }) {
   }
   if (state.status === 'error') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 px-1.5 py-0.5 text-[10px] font-medium text-rose-300">
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-rose-500/15 px-1.5 py-0.5 text-[10px] font-medium text-rose-300">
         <AlertTriangle className="h-2.5 w-2.5" />
         异常
       </span>
     );
   }
-  return null;
+  return (
+    <span className="inline-flex shrink-0 items-center rounded-full bg-slate-800/80 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+      范围外
+    </span>
+  );
 }
 
 export default function LayerControlPanel({
   viewport,
+  activeRegionId,
   activeBasemapId,
   layerStates,
   nearshoreContoursEnabled,
   nearshoreContourStatus,
+  onSelectRegion,
   onToggleNearshoreContours,
   onSelectBasemap,
   onToggleLayer,
@@ -291,7 +334,7 @@ export default function LayerControlPanel({
           <div>
             <div className="flex items-center gap-1.5">
               <span className="text-xs font-semibold tracking-tight text-slate-100 md:text-sm">
-                图层
+                图层与区域
               </span>
               <span className="rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-medium text-cyan-300">
                 {activeOverlayCount} 叠加层
@@ -331,7 +374,7 @@ export default function LayerControlPanel({
                 SpearChart
               </h1>
               <span className="rounded-full bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-cyan-300">
-                NSW 海图
+                NSW · QLD
               </span>
             </div>
             <p className="truncate font-mono text-[11px] text-slate-400">
@@ -353,14 +396,48 @@ export default function LayerControlPanel({
 
       {/* Scrollable body */}
       <div className="spearchart-scroll flex-1 overflow-y-auto px-3.5 py-3 space-y-4">
+        {/* Phase 6: Quick Region Switcher */}
+        <section data-testid="region-switcher">
+          <div className="mb-2 flex items-center justify-between">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <MapPin className="h-3.5 w-3.5 text-amber-400" />
+              <span>快速定位区域</span>
+            </div>
+            <span className="text-[10px] text-slate-500">自动切州图层</span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {REGION_PRESETS.map((preset) => {
+              const active = activeRegionId === preset.id;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  data-testid={`region-preset-${preset.id}`}
+                  aria-pressed={active}
+                  onClick={() => onSelectRegion(preset)}
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+                    active
+                      ? preset.state === 'qld'
+                        ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-200 shadow-sm'
+                        : 'border-cyan-400/70 bg-cyan-500/20 text-cyan-200 shadow-sm'
+                      : 'border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-600 hover:bg-slate-800/80 hover:text-slate-100'
+                  }`}
+                >
+                  <span>{preset.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
         {/* Basemap Radio Group */}
-        <section>
+        <section className="border-t border-slate-800/80 pt-3">
           <div className="mb-2 flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               <MapIcon className="h-3.5 w-3.5 text-cyan-400" />
               <span>底图切换</span>
             </div>
-            <span className="text-[10px] text-slate-500">单选</span>
+            <span className="text-[10px] text-slate-500">直连高速瓦片</span>
           </div>
           <div className="grid grid-cols-1 gap-1.5" role="radiogroup" aria-label="底图选择">
             {basemaps.map((basemap) => {
@@ -375,7 +452,7 @@ export default function LayerControlPanel({
                       : 'border-slate-800/80 bg-slate-900/50 text-slate-300 hover:border-slate-700 hover:bg-slate-900/80'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex items-center gap-2 min-w-0">
                     <input
                       type="radio"
                       name="spearchart-basemap"
@@ -385,6 +462,7 @@ export default function LayerControlPanel({
                       className="h-3.5 w-3.5 accent-cyan-400 cursor-pointer"
                     />
                     <span className="truncate text-xs font-medium">{basemap.name}</span>
+                    <RegionBadge region={basemap.region} />
                   </div>
                   {selected && <StatusPill state={state} />}
                 </label>
@@ -435,7 +513,7 @@ export default function LayerControlPanel({
                             : 'border-slate-800/70 bg-slate-900/35'
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-start justify-between gap-1.5">
                           <label className="flex cursor-pointer items-center gap-2 min-w-0 flex-1">
                             <input
                               type="checkbox"
@@ -452,6 +530,7 @@ export default function LayerControlPanel({
                             >
                               {layer.name}
                             </span>
+                            <RegionBadge region={layer.region} />
                           </label>
                           <StatusPill state={state} />
                         </div>
@@ -508,7 +587,7 @@ export default function LayerControlPanel({
                     );
                   })}
 
-                  {/* Nearshore Bathymetric Contours Enhancement Switch (Z13+ Marching Squares) */}
+                  {/* Nearshore Bathymetric Contours Enhancement Switch (Z13+ Marching Squares, NSW only) */}
                   {group.category === 'contours' && (
                     <div
                       data-testid="nearshore-contours-card"
@@ -542,11 +621,13 @@ export default function LayerControlPanel({
                                 ? 'bg-amber-500/15 text-amber-300'
                                 : nearshoreContourStatus === 'ready'
                                   ? 'bg-emerald-500/15 text-emerald-300'
-                                  : nearshoreContourStatus === 'zoom-low'
-                                    ? 'bg-slate-700/70 text-slate-300'
-                                    : nearshoreContourStatus === 'error'
-                                      ? 'bg-rose-500/15 text-rose-300'
-                                      : 'bg-slate-800 text-slate-400'
+                                  : nearshoreContourStatus === 'out-of-bounds'
+                                    ? 'bg-slate-800 text-slate-400'
+                                    : nearshoreContourStatus === 'zoom-low'
+                                      ? 'bg-slate-700/70 text-slate-300'
+                                      : nearshoreContourStatus === 'error'
+                                        ? 'bg-rose-500/15 text-rose-300'
+                                        : 'bg-slate-800 text-slate-400'
                             }`}
                           >
                             {nearshoreContourStatus === 'loading' && (
@@ -556,16 +637,18 @@ export default function LayerControlPanel({
                               ? '采样中'
                               : nearshoreContourStatus === 'ready'
                                 ? '已生成'
-                                : nearshoreContourStatus === 'zoom-low'
-                                  ? `需 Z${NEARSHORE_CONTOUR_MIN_ZOOM}+`
-                                  : nearshoreContourStatus === 'error'
-                                    ? '异常'
-                                    : '待命'}
+                                : nearshoreContourStatus === 'out-of-bounds'
+                                  ? '仅限 NSW'
+                                  : nearshoreContourStatus === 'zoom-low'
+                                    ? `需 Z${NEARSHORE_CONTOUR_MIN_ZOOM}+`
+                                    : nearshoreContourStatus === 'error'
+                                      ? '异常'
+                                      : '待命'}
                           </span>
                         )}
                       </div>
                       <p className="mt-1 pl-5 text-[10px] leading-snug text-slate-400">
-                        缩放 ≥ Z{NEARSHORE_CONTOUR_MIN_ZOOM} 时实时采样 NSW 5m LiDAR 并绘制带深度标注等深线
+                        NSW 近岸缩放 ≥ Z{NEARSHORE_CONTOUR_MIN_ZOOM} 时实时采样 5m LiDAR 绘制等深线（QLD 自动跳过）
                       </p>
                       <div className="mt-2 flex flex-wrap items-center gap-1 pl-5">
                         {NEARSHORE_CONTOUR_LEVELS.map((lv) => (
@@ -593,7 +676,7 @@ export default function LayerControlPanel({
         {/* Click hint footer inside panel */}
         <div className="flex items-center gap-2 rounded-xl border border-cyan-500/20 bg-cyan-950/25 px-3 py-2 text-[11px] text-cyan-200/90">
           <Compass className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
-          <span>单击地图任意海域即可探查实时水深、能见度、海况潮汐与禁渔区状态</span>
+          <span>单击 NSW / QLD 任意海域即可探查实时水深、能见度、海况潮汐与禁渔区状态</span>
         </div>
       </div>
     </aside>

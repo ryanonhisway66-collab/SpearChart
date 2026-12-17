@@ -13,7 +13,11 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
-import { MARINE_LAYERS, type MarineLayerConfig } from '@/config/layers';
+import {
+  geoBoundsIntersect,
+  MARINE_LAYERS,
+  type MarineLayerConfig,
+} from '@/config/layers';
 import {
   clearOfflineTiles,
   formatBytes,
@@ -23,6 +27,7 @@ import {
 import {
   downloadViewportOfflinePack,
   estimateTileCountForBounds,
+  getLayerTileSize,
   MAX_OFFLINE_TILES_PER_PACK,
   type OfflineDownloadProgress,
 } from '@/lib/offlineTiles';
@@ -123,12 +128,30 @@ export default function OfflineCacheModal({
     [activeLayers, selectedLayerIds]
   );
 
+  const layerTileCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const layer of activeLayers) {
+      if (layer.bounds && !geoBoundsIntersect(bounds, layer.bounds)) {
+        map.set(layer.id, 0);
+      } else {
+        map.set(
+          layer.id,
+          estimateTileCountForBounds(bounds, clampedMinZoom, maxZoom, getLayerTileSize(layer))
+        );
+      }
+    }
+    return map;
+  }, [activeLayers, bounds, clampedMinZoom, maxZoom]);
+
   const perLayerTileCount = useMemo(
-    () => estimateTileCountForBounds(bounds, clampedMinZoom, maxZoom),
+    () => estimateTileCountForBounds(bounds, clampedMinZoom, maxZoom, 256),
     [bounds, clampedMinZoom, maxZoom]
   );
 
-  const totalEstimatedTiles = perLayerTileCount * selectedLayers.length;
+  const totalEstimatedTiles = useMemo(
+    () => selectedLayers.reduce((sum, l) => sum + (layerTileCounts.get(l.id) ?? 0), 0),
+    [selectedLayers, layerTileCounts]
+  );
   const totalEstimatedBytes = totalEstimatedTiles * AVG_BYTES_PER_TILE_ESTIMATE;
   const exceedsLimit = totalEstimatedTiles > MAX_OFFLINE_TILES_PER_PACK;
 
@@ -362,7 +385,7 @@ export default function OfflineCacheModal({
                           <span className="truncate">{layer.name}</span>
                         </span>
                         <span className="shrink-0 font-mono text-[10px] text-slate-400">
-                          {perLayerTileCount} 张
+                          {layerTileCounts.get(layer.id) ?? 0} 张
                         </span>
                       </label>
                     );

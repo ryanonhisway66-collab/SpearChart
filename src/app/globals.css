@@ -240,5 +240,55 @@ body {
   transform: translate(-50%, -50%);
 }
 
+/* Temporary place search highlight pin */
+.spearchart-search-marker {
+  background: transparent;
+  border: none;
+}
+
+.spearchart-search-ring {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spearchart-search-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(251, 191, 36, 0.35);
+  border: 2px solid rgba(251, 191, 36, 0.95);
+  animation: spearchart-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.spearchart-search-core {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #fbbf24;
+  border: 2.5px solid #020617;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.95);
+}
+
+.spearchart-search-tooltip {
+  background: rgba(2, 6, 23, 0.94);
+  border: 1px solid rgba(251, 191, 36, 0.7);
+  color: #fef3c7;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 7px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+
+.spearchart-search-tooltip::before {
+  display: none;
+}
+
 
 

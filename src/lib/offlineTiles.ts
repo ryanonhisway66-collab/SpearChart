@@ -1,5 +1,8 @@
 import L from 'leaflet';
-import type { MarineLayerConfig } from '@/config/layers';
+import {
+  geoBoundsIntersect,
+  type MarineLayerConfig,
+} from '@/config/layers';
 import {
   getOfflineTile,
   makeOfflineTileKey,
@@ -20,8 +23,22 @@ export interface TileCoord {
   y: number;
 }
 
-export function latLngToTile(lat: number, lng: number, z: number): { x: number; y: number } {
-  const n = 2 ** z;
+export function getLayerTileSize(config: MarineLayerConfig): number {
+  if (config.tileSize) return config.tileSize;
+  return config.protocol === 'arcgis-dynamic' || config.protocol === 'wms' ? 512 : 256;
+}
+
+function getGridCount(z: number, tileSize: number): number {
+  return Math.max(1, (256 * 2 ** z) / tileSize);
+}
+
+export function latLngToTile(
+  lat: number,
+  lng: number,
+  z: number,
+  tileSize = 256
+): { x: number; y: number } {
+  const n = getGridCount(z, tileSize);
   const clampedLat = Math.max(-85.05112878, Math.min(85.05112878, lat));
   const latRad = (clampedLat * Math.PI) / 180;
   const x = Math.floor(((lng + 180) / 360) * n);
@@ -29,13 +46,18 @@ export function latLngToTile(lat: number, lng: number, z: number): { x: number; 
     ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n
   );
   return {
-    x: Math.max(0, Math.min(n - 1, x)),
-    y: Math.max(0, Math.min(n - 1, y)),
+    x: Math.max(0, Math.min(Math.floor(n) - 1, x)),
+    y: Math.max(0, Math.min(Math.floor(n) - 1, y)),
   };
 }
 
-export function tileToBbox3857(z: number, x: number, y: number): string {
-  const n = 2 ** z;
+export function tileToBbox3857(
+  z: number,
+  x: number,
+  y: number,
+  tileSize = 256
+): string {
+  const n = getGridCount(z, tileSize);
   const tileSpan = (2 * ORIGIN_SHIFT) / n;
   const minX = -ORIGIN_SHIFT + x * tileSpan;
   const maxX = -ORIGIN_SHIFT + (x + 1) * tileSpan;
@@ -47,15 +69,16 @@ export function tileToBbox3857(z: number, x: number, y: number): string {
 export function enumerateTilesForBounds(
   bounds: { north: number; south: number; east: number; west: number },
   minZoom: number,
-  maxZoom: number
+  maxZoom: number,
+  tileSize = 256
 ): TileCoord[] {
   const coords: TileCoord[] = [];
   const startZ = Math.max(1, Math.min(minZoom, maxZoom));
   const endZ = Math.min(18, Math.max(minZoom, maxZoom));
 
   for (let z = startZ; z <= endZ; z++) {
-    const nw = latLngToTile(bounds.north, bounds.west, z);
-    const se = latLngToTile(bounds.south, bounds.east, z);
+    const nw = latLngToTile(bounds.north, bounds.west, z, tileSize);
+    const se = latLngToTile(bounds.south, bounds.east, z, tileSize);
     const minX = Math.min(nw.x, se.x);
     const maxX = Math.max(nw.x, se.x);
     const minY = Math.min(nw.y, se.y);
@@ -74,15 +97,16 @@ export function enumerateTilesForBounds(
 export function estimateTileCountForBounds(
   bounds: { north: number; south: number; east: number; west: number },
   minZoom: number,
-  maxZoom: number
+  maxZoom: number,
+  tileSize = 256
 ): number {
   let count = 0;
   const startZ = Math.max(1, Math.min(minZoom, maxZoom));
   const endZ = Math.min(18, Math.max(minZoom, maxZoom));
 
   for (let z = startZ; z <= endZ; z++) {
-    const nw = latLngToTile(bounds.north, bounds.west, z);
-    const se = latLngToTile(bounds.south, bounds.east, z);
+    const nw = latLngToTile(bounds.north, bounds.west, z, tileSize);
+    const se = latLngToTile(bounds.south, bounds.east, z, tileSize);
     const width = Math.abs(se.x - nw.x) + 1;
     const height = Math.abs(se.y - nw.y) + 1;
     count += width * height;
@@ -95,20 +119,24 @@ export function buildTileUpstreamUrl(
   config: MarineLayerConfig,
   z: number,
   x: number,
-  y: number
+  y: number,
+  urlOverride?: string
 ): string {
+  const tileSize = getLayerTileSize(config);
+  const rawUrl = urlOverride ?? config.url;
+
   switch (config.protocol) {
     case 'arcgis-tiled': {
-      const base = config.url.endsWith('/') ? config.url : `${config.url}/`;
+      const base = rawUrl.endsWith('/') ? rawUrl : `${rawUrl}/`;
       return `${base}tile/${z}/${y}/${x}`;
     }
 
     case 'arcgis-dynamic': {
-      const base = config.url.endsWith('/') ? config.url : `${config.url}/`;
+      const base = rawUrl.endsWith('/') ? rawUrl : `${rawUrl}/`;
       const layerIds = Array.isArray(config.layers) ? config.layers.join(',') : '';
       const params = new URLSearchParams({
-        bbox: tileToBbox3857(z, x, y),
-        size: '256,256',
+        bbox: tileToBbox3857(z, x, y, tileSize),
+        size: `${tileSize},${tileSize}`,
         dpi: '96',
         format: 'png32',
         transparent: 'true',
@@ -131,19 +159,25 @@ export function buildTileUpstreamUrl(
         styles: '',
         format: 'image/png',
         transparent: 'true',
-        width: '256',
-        height: '256',
+        width: String(tileSize),
+        height: String(tileSize),
         srs: 'EPSG:3857',
-        bbox: tileToBbox3857(z, x, y),
+        bbox: tileToBbox3857(z, x, y, tileSize),
       });
-      return `${config.url}?${params.toString()}`;
+      return `${rawUrl}?${params.toString()}`;
     }
 
     case 'xyz': {
-      return config.url
+      const subdomains = config.subdomains && config.subdomains.length > 0 ? config.subdomains : ['a'];
+      const sub = subdomains[Math.abs(x + y) % subdomains.length];
+      // Use @2x for retina label templates like CARTO dark_only_labels so street/place text is crisp
+      const retinaSuffix = rawUrl.includes('{r}') ? '@2x' : '';
+      return rawUrl
+        .replace('{s}', sub)
         .replace('{z}', String(z))
         .replace('{x}', String(x))
-        .replace('{y}', String(y));
+        .replace('{y}', String(y))
+        .replace('{r}', retinaSuffix);
     }
   }
 }
@@ -166,10 +200,15 @@ export async function downloadViewportOfflinePack(params: {
   signal?: AbortSignal;
 }): Promise<OfflineDownloadProgress> {
   const { bounds, minZoom, maxZoom, layers, onProgress, signal } = params;
-  const coords = enumerateTilesForBounds(bounds, minZoom, maxZoom);
 
   const jobs: Array<{ layer: MarineLayerConfig; coord: TileCoord }> = [];
   for (const layer of layers) {
+    // Skip layers whose geographic coverage does not intersect the download viewport
+    if (layer.bounds && !geoBoundsIntersect(bounds, layer.bounds)) {
+      continue;
+    }
+    const tileSize = getLayerTileSize(layer);
+    const coords = enumerateTilesForBounds(bounds, minZoom, maxZoom, tileSize);
     for (const coord of coords) {
       jobs.push({ layer, coord });
     }
@@ -260,9 +299,11 @@ export async function downloadViewportOfflinePack(params: {
 }
 
 /**
- * Custom Leaflet TileLayer that reads cached blobs from IndexedDB first (instant
- * offline & zero-latency cached rendering), falling back to live network requests
- * with automatic timeout handling when online.
+ * Custom Leaflet TileLayer optimized for SpearChart:
+ * - Strict `bounds` enforcement (zero cross-state NSW/QLD tile requests).
+ * - Direct CDN tile loading online for pre-tiled layers (no Serverless proxy bottleneck).
+ * - 512x512 tiling + updateWhenIdle + keepBuffer=1 for arcgis-dynamic and WMS (-75% requests).
+ * - Instant IndexedDB cache hit when offline or when layer has cached tiles.
  */
 export function createOfflineAwareTileLayer(
   config: MarineLayerConfig,
@@ -270,14 +311,21 @@ export function createOfflineAwareTileLayer(
     opacity: number;
     pane: string;
     useProxy: boolean;
+    hasOfflineCache?: boolean;
+    urlOverride?: string;
     onCacheHit?: () => void;
   }
 ): L.TileLayer {
+  const tileSize = getLayerTileSize(config);
+  const isDynamicOrWms = config.protocol === 'arcgis-dynamic' || config.protocol === 'wms';
+  const effectiveUseProxy = options.useProxy;
+
   const OfflineTileLayerClass = L.TileLayer.extend({
     createTile(coords: L.Coords, done: L.DoneCallback) {
       const tile = document.createElement('img');
       tile.alt = '';
       tile.setAttribute('role', 'presentation');
+      tile.decoding = 'async';
 
       const z = this._getZoomForUrl();
       const key = makeOfflineTileKey(config.id, z, coords.x, coords.y);
@@ -297,7 +345,8 @@ export function createOfflineAwareTileLayer(
           objectUrl = null;
           window.setTimeout(() => URL.revokeObjectURL(toRevoke), 1500);
         }
-        done(err, tile);
+        // Defer done() by a tick so Leaflet always inserts this._tiles[key] before _tileReady runs
+        window.setTimeout(() => done(err, tile), 0);
       };
 
       const loadFromBlob = (blob: Blob) => {
@@ -320,48 +369,63 @@ export function createOfflineAwareTileLayer(
           return;
         }
 
-        const upstream = buildTileUpstreamUrl(config, z, coords.x, coords.y);
+        const upstream = buildTileUpstreamUrl(
+          config,
+          z,
+          coords.x,
+          coords.y,
+          options.urlOverride
+        );
         const isLocalApi = upstream.startsWith('/');
         const targetUrl =
-          isLocalApi || !options.useProxy ? upstream : buildProxiedUrl(upstream);
+          isLocalApi || !effectiveUseProxy ? upstream : buildProxiedUrl(upstream);
 
         tile.onload = () => finish(undefined);
         tile.onerror = () => {
           if (settled) return;
-          // On network error, emit Leaflet tileerror so automatic proxy fallback still works
+          // Emit Leaflet tileerror so automatic proxy fallback can recover if direct fails
           finish(new Error(`Tile load failed: ${targetUrl}`));
         };
 
-        // Timeout fallback (14s for satellite WMS proxies, 7s for standard tiles)
+        // Timeout fallback (16s for satellite/dynamic WMS, 8s for static CDN tiles)
         timeoutId = window.setTimeout(
           () => {
             if (settled) return;
             tile.src = TRANSPARENT_PIXEL;
             finish(new Error(`Tile timeout: ${targetUrl}`));
           },
-          isLocalApi ? 14000 : 7000
+          isLocalApi || isDynamicOrWms ? 16000 : 8000
         );
 
         tile.src = targetUrl;
       };
 
-      // Check IndexedDB first — guarantees instant offline rendering with zero network errors
-      getOfflineTile(key)
-        .then((record) => {
-          if (settled) return;
-          if (record?.blob) {
-            loadFromBlob(record.blob);
-          } else {
-            loadFromNetwork();
-          }
-        })
-        .catch(() => {
-          if (!settled) loadFromNetwork();
-        });
+      const onlineNow = typeof navigator === 'undefined' ? true : navigator.onLine;
+      const shouldCheckIdb = !options.urlOverride && (!onlineNow || Boolean(options.hasOfflineCache));
+
+      if (!shouldCheckIdb) {
+        // Fast path: directly trigger network image fetch with zero IndexedDB latency
+        loadFromNetwork();
+      } else {
+        getOfflineTile(key)
+          .then((record) => {
+            if (settled) return;
+            if (record?.blob) {
+              loadFromBlob(record.blob);
+            } else {
+              loadFromNetwork();
+            }
+          })
+          .catch(() => {
+            if (!settled) loadFromNetwork();
+          });
+      }
 
       return tile;
     },
   });
+
+  const leafletBounds = config.bounds ? L.latLngBounds(config.bounds) : undefined;
 
   return new (OfflineTileLayerClass as unknown as new (
     urlTemplate: string,
@@ -371,7 +435,12 @@ export function createOfflineAwareTileLayer(
     zIndex: config.zIndex,
     attribution: config.attribution,
     pane: options.pane,
-    maxNativeZoom: config.protocol === 'xyz' ? 18 : 19,
+    tileSize,
+    bounds: leafletBounds,
+    updateWhenIdle: isDynamicOrWms,
+    updateWhenZooming: !isDynamicOrWms,
+    keepBuffer: isDynamicOrWms ? 1 : 2,
+    maxNativeZoom: config.id === 'openseamap' ? 18 : 19,
     maxZoom: 20,
   });
 }

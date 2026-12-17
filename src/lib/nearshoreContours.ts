@@ -1,4 +1,5 @@
 import L from 'leaflet';
+import { geoBoundsIntersect, NSW_STATE_BOUNDS } from '@/config/layers';
 import { buildProxiedUrl } from '@/lib/gisQuery';
 
 const NSW_BATHY_MAPSERVER =
@@ -22,6 +23,19 @@ export const NEARSHORE_CONTOUR_LEVELS: ContourLevelSpec[] = [
 ];
 
 export const NEARSHORE_CONTOUR_MIN_ZOOM = 13;
+export const NEARSHORE_CONTOUR_DEBOUNCE_MS = 450;
+
+export function isBoundsInNswLidarCoverage(bounds: L.LatLngBounds): boolean {
+  return geoBoundsIntersect(
+    {
+      south: bounds.getSouth(),
+      west: bounds.getWest(),
+      north: bounds.getNorth(),
+      east: bounds.getEast(),
+    },
+    NSW_STATE_BOUNDS
+  );
+}
 
 /**
  * Calibrated 31-stop RGB -> Depth (m) lookup table extracted directly from the
@@ -370,6 +384,14 @@ export async function generateNearshoreContours(
   mapSize: L.Point,
   signal?: AbortSignal
 ): Promise<ComputedContourBand[]> {
+  if (!isBoundsInNswLidarCoverage(bounds)) {
+    return NEARSHORE_CONTOUR_LEVELS.map((spec) => ({
+      spec,
+      polylines: [],
+      labels: [],
+    }));
+  }
+
   const sw = bounds.getSouthWest();
   const ne = bounds.getNorthEast();
 

@@ -103,7 +103,24 @@ export interface MeasureSummary {
   finished: boolean;
 }
 
-export type NearshoreContourStatus = 'idle' | 'zoom-low' | 'loading' | 'ready' | 'error';
+export type NearshoreContourStatus =
+  | 'idle'
+  | 'zoom-low'
+  | 'out-of-bounds'
+  | 'loading'
+  | 'ready'
+  | 'error';
+
+export interface PlaceSearchResult {
+  placeId: string;
+  displayName: string;
+  shortName: string;
+  subtitle: string;
+  lat: number;
+  lng: number;
+  type: string;
+  boundingBox?: [number, number, number, number]; // [south, north, west, east]
+}
 
 export type TideState = 'incoming' | 'outgoing' | 'slack';
 

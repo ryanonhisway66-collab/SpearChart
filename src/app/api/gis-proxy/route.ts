@@ -9,9 +9,15 @@ const ALLOWED_DOMAINS = new Set<string>([
   'mapprod3.environment.nsw.gov.au',
   'geoserver.imas.utas.edu.au',
   'spatial.industry.nsw.gov.au',
+  'spatial-gis.information.qld.gov.au',
+  'spatial-img.information.qld.gov.au',
   'warehouse.ausseabed.gov.au',
   'services.arcgisonline.com',
   'tiles.openseamap.org',
+  'a.basemaps.cartocdn.com',
+  'b.basemaps.cartocdn.com',
+  'c.basemaps.cartocdn.com',
+  'd.basemaps.cartocdn.com',
   'geoserver-123.aodn.org.au',
   'thredds.aodn.org.au',
 ]);
@@ -174,7 +180,7 @@ export async function GET(request: NextRequest) {
     responseHeaders.set(
       'Cache-Control',
       isImage
-        ? 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800'
+        ? 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000'
         : 'public, max-age=300, s-maxage=300'
     );
 

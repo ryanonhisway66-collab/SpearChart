@@ -598,7 +598,7 @@ export default function PointInspectorCard({
               {mpa.matches.map((m) => `${m.name} (${m.zoneType})`).join(' / ')}
             </p>
             <p className="mt-0.5 text-[11px] leading-snug text-red-100/95">
-              Sanctuary Zone / Aquatic Reserve 通常严禁渔猎或采捕，请务必核对 NSW FishSmart 最新法规。
+              命中 Sanctuary Zone / Aquatic Reserve / QLD Marine National Park (Green Zone) 或 Conservation Park 限渔区，通常严禁或严格限制鱼枪捕捞，请务必核对 NSW FishSmart / QLD Fishing 2.0 最新法规。
             </p>
           </div>
         </div>
@@ -608,6 +608,7 @@ export default function PointInspectorCard({
       {isCaution && mpa && (
         <div
           role="status"
+          data-testid="mpa-caution-banner"
           className="flex items-start gap-2.5 border-b border-amber-500/40 bg-amber-500/20 px-3.5 py-2 text-amber-100 shrink-0"
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
@@ -616,7 +617,7 @@ export default function PointInspectorCard({
               保护区限制提示：{mpa.matches.map((m) => `${m.name} (${m.zoneType})`).join(' / ')}
             </div>
             <p className="text-[11px] text-amber-200/85">
-              该海域位于海洋保护区内，可能存在特定鱼种或渔具限制，下水前请以 FishSmart 为准。
+              该海域位于海洋公园/保护区范围内，可能存在特定鱼种、渔具或禁锚限制，下水前请以官方渔业法规为准。
             </p>
           </div>
         </div>
@@ -739,8 +740,12 @@ export default function PointInspectorCard({
                   className="rounded-xl border border-slate-800/90 bg-slate-900/70 p-2.5"
                 >
                   <div className="flex items-center gap-1.5 text-[10px] font-medium text-slate-400">
-                    <Waves className="h-3.5 w-3.5 text-cyan-400" />
-                    <span>水深 (5m LiDAR)</span>
+                    <Waves className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
+                    <span className="truncate">
+                      {result.bathymetry.sourceLabel
+                        ? `水深 (${result.bathymetry.sourceLabel})`
+                        : '水深 (DEM)'}
+                    </span>
                   </div>
                   <div className="mt-1">
                     {result.bathymetry.status === 'ok' && result.bathymetry.depthM !== null ? (
@@ -755,7 +760,7 @@ export default function PointInspectorCard({
                           {result.bathymetry.rawElevationM !== null &&
                           result.bathymetry.rawElevationM >= 0
                             ? `高程 +${result.bathymetry.rawElevationM.toFixed(1)} m (陆地/潮间带)`
-                            : `高程 ${result.bathymetry.rawElevationM?.toFixed(2)} m AHD`}
+                            : `高程 ${result.bathymetry.rawElevationM?.toFixed(2)} m`}
                         </div>
                       </>
                     ) : result.bathymetry.status === 'error' ? (
@@ -866,7 +871,7 @@ export default function PointInspectorCard({
                     ) : (
                       <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
                     )}
-                    <span>保护区合规状态 (NSW MPA)</span>
+                    <span>保护区合规状态 (NSW / QLD MPA)</span>
                   </span>
                   {result.mpa.severity === 'none' && result.mpa.status !== 'error' && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">
@@ -900,7 +905,7 @@ export default function PointInspectorCard({
                     </ul>
                   ) : (
                     <p className="text-xs text-emerald-200/90">
-                      未命中 NSW 海洋保护区或禁捕区边界（下水前请仍确认 FishSmart 实时规定）。
+                      未命中 NSW / QLD 海洋保护区或禁捕区边界（下水前请仍确认官方实时渔业规定）。
                     </p>
                   )}
                 </div>

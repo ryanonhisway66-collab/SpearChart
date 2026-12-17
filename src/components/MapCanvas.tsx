@@ -2,12 +2,17 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
-import * as Esri from 'esri-leaflet';
 import { LocateFixed, RefreshCw, ShieldAlert } from 'lucide-react';
 import {
   DEFAULT_VIEWPORT,
+  geoBoundsIntersect,
+  isPointInGeoBounds,
   MARINE_LAYERS,
+  NSW_STATE_BOUNDS,
+  QLD_STATE_BOUNDS,
+  REGION_PRESETS,
   type MarineLayerConfig,
+  type RegionPreset,
 } from '@/config/layers';
 import LayerControlPanel from '@/components/LayerControlPanel';
 import PointInspectorCard from '@/components/PointInspectorCard';
@@ -18,6 +23,8 @@ import OfflineCacheModal from '@/components/OfflineCacheModal';
 import { fetchMarineForecast, inspectMarinePoint } from '@/lib/gisQuery';
 import {
   generateNearshoreContours,
+  isBoundsInNswLidarCoverage,
+  NEARSHORE_CONTOUR_DEBOUNCE_MS,
   NEARSHORE_CONTOUR_MIN_ZOOM,
 } from '@/lib/nearshoreContours';
 import {
@@ -40,12 +47,23 @@ import type {
   MarineForecastResult,
   MeasureSummary,
   NearshoreContourStatus,
+  PlaceSearchResult,
   PointInspectionResult,
   Waypoint,
   WaypointInput,
 } from '@/types/marine';
 
 const GIS_PROXY_BASE = '/api/gis-proxy';
+
+const NSW_MANAGED_OVERLAY_IDS = ['nsw_bathy_dem', 'nsw_bathy_slope', 'nsw_reef', 'nsw_mpa'];
+const NSW_DEFAULT_OVERLAY_IDS = ['nsw_bathy_dem', 'nsw_reef', 'nsw_mpa'];
+const QLD_MANAGED_OVERLAY_IDS = [
+  'qld_bathy_30m',
+  'qld_mpa',
+  'qld_artificial_reefs',
+  'qld_coastal_reefs',
+];
+const QLD_DEFAULT_OVERLAY_IDS = ['qld_bathy_30m', 'qld_mpa', 'qld_artificial_reefs'];
 
 function escapeHtml(raw: string): string {
   return raw
@@ -115,39 +133,58 @@ function createMarineLayer(
   config: MarineLayerConfig,
   opacity: number,
   useProxy: boolean,
-  preferOfflineTileMode: boolean
-): L.Layer {
+  hasOfflineCache: boolean
+): { layer: L.Layer; tileLayers: L.TileLayer[] } {
   const pane = ensureLayerPane(map, config);
 
-  // Use OfflineAwareTileLayer for all tileable protocols (arcgis-tiled, wms, xyz),
-  // and also for arcgis-dynamic when offline or when cached 256x256 tiles exist in IndexedDB.
-  if (
-    config.protocol === 'arcgis-tiled' ||
-    config.protocol === 'wms' ||
-    config.protocol === 'xyz' ||
-    (config.protocol === 'arcgis-dynamic' && preferOfflineTileMode)
-  ) {
-    return createOfflineAwareTileLayer(config, {
+  // Composite reference overlay (e.g. Esri Transportation + Boundaries & Places)
+  if (config.secondaryUrl) {
+    const roadLayer = createOfflineAwareTileLayer(config, {
       opacity,
       pane,
-      useProxy: config.protocol === 'arcgis-dynamic' ? true : useProxy,
+      useProxy,
+      hasOfflineCache: false,
+      urlOverride: config.secondaryUrl,
     });
+    const placeLayer = createOfflineAwareTileLayer(config, {
+      opacity,
+      pane,
+      useProxy,
+      hasOfflineCache,
+    });
+    const group = L.layerGroup([roadLayer, placeLayer]);
+    return { layer: group, tileLayers: [roadLayer, placeLayer] };
   }
 
-  // Live online Esri DynamicMapLayer when uncached (single image export per pan)
-  const layerIds = Array.isArray(config.layers) ? config.layers : undefined;
-  const options: Esri.DynamicMapLayerOptions = {
-    url: config.url,
-    layers: layerIds,
+  // Unified high-speed TileLayer for all protocols:
+  // - 256px direct CDN tiles for pre-tiled imagery/labels/navigation
+  // - 512px tiled requests + updateWhenIdle + keepBuffer=1 + strict bounds for arcgis-dynamic & WMS
+  const tileLayer = createOfflineAwareTileLayer(config, {
     opacity,
-    format: 'png32',
-    transparent: true,
-    f: 'image',
-    attribution: config.attribution,
     pane,
-    ...(useProxy ? { proxy: GIS_PROXY_BASE } : {}),
-  };
-  return Esri.dynamicMapLayer(options);
+    useProxy,
+    hasOfflineCache,
+  });
+  return { layer: tileLayer, tileLayers: [tileLayer] };
+}
+
+/**
+ * Navigates cleanly without stalling or requesting unnecessary intermediate zoom tiles.
+ * - Cross-region jumps (>80 km, e.g. Sydney -> QLD): instant setView (zero intermediate Z5–Z10 tiles).
+ * - Local moves (<=80 km): smooth animated setView.
+ */
+function navigateMap(map: L.Map, lat: number, lng: number, zoom: number) {
+  map.stop();
+  const distMeters = map.distance(map.getCenter(), L.latLng(lat, lng));
+  if (distMeters > 20_000 || map.getZoom() !== zoom) {
+    const resetOpts: L.ZoomPanOptions & { reset?: boolean } = {
+      animate: false,
+      reset: true,
+    };
+    map.setView([lat, lng], zoom, resetOpts);
+  } else {
+    map.panTo([lat, lng], { animate: true, duration: 0.4 });
+  }
 }
 
 function createProbeIcon(): L.DivIcon {
@@ -156,6 +193,15 @@ function createProbeIcon(): L.DivIcon {
     html: `<div class="spearchart-probe-ring"><span class="spearchart-probe-pulse"></span><span class="spearchart-probe-core"></span></div>`,
     iconSize: [28, 28],
     iconAnchor: [14, 14],
+  });
+}
+
+function createSearchHighlightIcon(): L.DivIcon {
+  return L.divIcon({
+    className: 'spearchart-search-marker',
+    html: `<div class="spearchart-search-ring"><span class="spearchart-search-pulse"></span><span class="spearchart-search-core"></span></div>`,
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
   });
 }
 
@@ -175,10 +221,24 @@ function buildInitialLayerStates(): Record<string, LayerRuntimeState> {
       visible: layer.defaultVisible,
       opacity: layer.defaultOpacity,
       status: layer.defaultVisible ? 'loading' : 'idle',
-      viaProxy: Boolean(layer.useProxy),
+      viaProxy: Boolean(layer.useProxy) && !layer.directTilePreferred,
     };
   }
   return initial;
+}
+
+function isLayerInMapBounds(config: MarineLayerConfig, map: L.Map): boolean {
+  if (!config.bounds) return true;
+  const b = map.getBounds();
+  return geoBoundsIntersect(
+    {
+      south: b.getSouth(),
+      west: b.getWest(),
+      north: b.getNorth(),
+      east: b.getEast(),
+    },
+    config.bounds
+  );
 }
 
 const EMPTY_MEASURE: MeasureSummary = {
@@ -200,7 +260,12 @@ export default function MapCanvas() {
   const opacityMapRef = useRef<Map<string, number>>(
     new Map(MARINE_LAYERS.map((l) => [l.id, l.defaultOpacity]))
   );
+  const activeBasemapIdRef = useRef<string>(
+    MARINE_LAYERS.find((l) => l.category === 'basemap' && l.defaultVisible)?.id ?? 'nsw_imagery'
+  );
   const probeMarkerRef = useRef<L.Marker | null>(null);
+  const searchMarkerRef = useRef<L.Marker | null>(null);
+  const searchMarkerTimerRef = useRef<number | null>(null);
   const inspectAbortRef = useRef<AbortController | null>(null);
   const disposedRef = useRef<boolean>(false);
 
@@ -221,7 +286,7 @@ export default function MapCanvas() {
     typeof navigator !== 'undefined' ? !navigator.onLine : false
   );
 
-  // Phase 5 Nearshore Contours refs
+  // Phase 5 & 6 Nearshore Contours refs
   const contourLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const contourAbortRef = useRef<AbortController | null>(null);
   const contourDebounceRef = useRef<number | null>(null);
@@ -240,10 +305,10 @@ export default function MapCanvas() {
     west: 151.18,
   });
 
+  const [activeRegionId, setActiveRegionId] = useState<string>(REGION_PRESETS[0].id);
+
   const [activeBasemapId, setActiveBasemapId] = useState<string>(
-    () =>
-      MARINE_LAYERS.find((l) => l.category === 'basemap' && l.defaultVisible)?.id ??
-      'nsw_imagery'
+    () => activeBasemapIdRef.current
   );
 
   const [layerStates, setLayerStates] = useState<Record<string, LayerRuntimeState>>(
@@ -260,7 +325,7 @@ export default function MapCanvas() {
   const [forecastResult, setForecastResult] = useState<MarineForecastResult | null>(null);
   const [forecastError, setForecastError] = useState<string | null>(null);
 
-  // Phase 5 Nearshore Contours state (enabled by default at Z13+)
+  // Phase 5 Nearshore Contours state (enabled by default at Z13+ in NSW)
   const [nearshoreContoursEnabled, setNearshoreContoursEnabled] = useState<boolean>(true);
   const [nearshoreContourStatus, setNearshoreContourStatus] =
     useState<NearshoreContourStatus>('idle');
@@ -313,9 +378,12 @@ export default function MapCanvas() {
     const map = mapRef.current;
     const existing = mountedLayersRef.current.get(id);
     if (existing) {
-      existing.off();
       if (map) {
         map.removeLayer(existing);
+      }
+      existing.off();
+      if (existing instanceof L.LayerGroup) {
+        existing.eachLayer((child) => child.off());
       }
       mountedLayersRef.current.delete(id);
     }
@@ -328,29 +396,36 @@ export default function MapCanvas() {
 
       unmountLayerById(config.id);
 
+      const allowProxyFallback =
+        !config.directTilePreferred || config.category === 'basemap';
       const useProxy =
-        forceProxy ?? (Boolean(config.useProxy) || proxiedIdsRef.current.has(config.id));
+        forceProxy ??
+        (config.directTilePreferred
+          ? proxiedIdsRef.current.has(config.id)
+          : Boolean(config.useProxy) || proxiedIdsRef.current.has(config.id));
+
       if (useProxy) {
         proxiedIdsRef.current.add(config.id);
       }
 
-      const preferOfflineTileMode =
-        isOfflineRef.current || cachedLayerIdsRef.current.has(config.id);
-
+      const hasOfflineCache = cachedLayerIdsRef.current.has(config.id);
       const opacity = opacityMapRef.current.get(config.id) ?? config.defaultOpacity;
+      const inCurrentBounds = isLayerInMapBounds(config, map);
+
       patchLayerState(config.id, {
         visible: true,
-        status: 'loading',
+        status: inCurrentBounds ? 'loading' : 'idle',
         viaProxy: useProxy,
       });
 
-      const layer = createMarineLayer(
+      const { layer, tileLayers } = createMarineLayer(
         map,
         config,
         opacity,
         useProxy,
-        preferOfflineTileMode
+        hasOfflineCache
       );
+
       let loadedCount = 0;
       let tileErrorCount = 0;
       let hasFallenBack = false;
@@ -372,7 +447,13 @@ export default function MapCanvas() {
           return;
         }
 
-        if (!useProxy && !proxiedIdsRef.current.has(config.id) && !hasFallenBack) {
+        // Pre-tiled CDN layers always start direct online; only fall back to proxy if direct fails completely
+        if (
+          allowProxyFallback &&
+          !useProxy &&
+          !proxiedIdsRef.current.has(config.id) &&
+          !hasFallenBack
+        ) {
           hasFallenBack = true;
           proxiedIdsRef.current.add(config.id);
           console.warn(
@@ -382,12 +463,12 @@ export default function MapCanvas() {
           return;
         }
 
-        if (loadedCount === 0) {
+        if (loadedCount === 0 && allowProxyFallback) {
           patchLayerState(config.id, { status: 'error', viaProxy: useProxy });
         }
       };
 
-      const handleSuccess = () => {
+      const handleTileLoaded = () => {
         if (disposedRef.current || mountedLayersRef.current.get(config.id) !== layer) {
           return;
         }
@@ -396,6 +477,19 @@ export default function MapCanvas() {
           status: useProxy ? 'proxied' : 'loaded',
           viaProxy: useProxy,
         });
+      };
+
+      const handleLayerLoadDone = () => {
+        if (disposedRef.current || mountedLayersRef.current.get(config.id) !== layer) {
+          return;
+        }
+        // Only mark loaded on 'load' if at least one tile actually loaded (or for sparse direct overlays like OpenSeaMap)
+        if (loadedCount > 0 || (!allowProxyFallback && tileErrorCount === 0)) {
+          patchLayerState(config.id, {
+            status: useProxy ? 'proxied' : 'loaded',
+            viaProxy: useProxy,
+          });
+        }
       };
 
       const handleTileError = () => {
@@ -408,14 +502,10 @@ export default function MapCanvas() {
         }
       };
 
-      layer.on('load', handleSuccess);
-      layer.on('tileload', handleSuccess);
-
-      if (config.protocol === 'arcgis-dynamic' && !preferOfflineTileMode) {
-        layer.on('requesterror', () => triggerFallbackOrError('requesterror'));
-        layer.on('error', () => triggerFallbackOrError('error'));
-      } else {
-        layer.on('tileerror', handleTileError);
+      for (const tl of tileLayers) {
+        tl.on('tileload', handleTileLoaded);
+        tl.on('load', handleLayerLoadDone);
+        tl.on('tileerror', handleTileError);
       }
 
       mountedLayersRef.current.set(config.id, layer);
@@ -424,7 +514,7 @@ export default function MapCanvas() {
     [patchLayerState, unmountLayerById]
   );
 
-  // Sync offline cache metadata from IndexedDB and refresh dynamic layers if newly cached
+  // Sync offline cache metadata from IndexedDB and refresh layers whose cache presence changed
   const refreshOfflineCacheStats = useCallback(async () => {
     try {
       const stats = await getOfflineCacheStats();
@@ -435,10 +525,8 @@ export default function MapCanvas() {
       const nextSet = new Set(stats.byLayer.map((item) => item.layerId));
       cachedLayerIdsRef.current = nextSet;
 
-      // Remount visible dynamic layers whose cache state changed so they read cached tiles
       if (mapRef.current) {
         for (const config of MARINE_LAYERS) {
-          if (config.protocol !== 'arcgis-dynamic') continue;
           if (!desiredVisibleRef.current.has(config.id)) continue;
           const hadCache = prevSet.has(config.id);
           const hasCache = nextSet.has(config.id);
@@ -459,7 +547,6 @@ export default function MapCanvas() {
       isOfflineRef.current = offlineNow;
       setIsOffline(offlineNow);
 
-      // Re-mount visible layers when entering offline mode so dynamic overlays switch to IndexedDB tiles
       if (mapRef.current && offlineNow) {
         for (const config of MARINE_LAYERS) {
           if (desiredVisibleRef.current.has(config.id)) {
@@ -479,7 +566,11 @@ export default function MapCanvas() {
 
   // GPS real-time location tracking (watchPosition)
   const stopGpsTracking = useCallback(() => {
-    if (gpsWatchIdRef.current !== null && typeof navigator !== 'undefined' && navigator.geolocation) {
+    if (
+      gpsWatchIdRef.current !== null &&
+      typeof navigator !== 'undefined' &&
+      navigator.geolocation
+    ) {
       navigator.geolocation.clearWatch(gpsWatchIdRef.current);
       gpsWatchIdRef.current = null;
     }
@@ -677,6 +768,15 @@ export default function MapCanvas() {
       return;
     }
 
+    // Phase 6: Skip sampling completely when viewport is outside NSW LiDAR coverage (e.g. QLD)
+    if (!isBoundsInNswLidarCoverage(map.getBounds())) {
+      contourAbortRef.current?.abort();
+      contourAbortRef.current = null;
+      group.clearLayers();
+      setNearshoreContourStatus('out-of-bounds');
+      return;
+    }
+
     if (map.getZoom() < NEARSHORE_CONTOUR_MIN_ZOOM) {
       contourAbortRef.current?.abort();
       contourAbortRef.current = null;
@@ -695,6 +795,14 @@ export default function MapCanvas() {
         disposedRef.current ||
         !nearshoreContoursEnabledRef.current
       ) {
+        return;
+      }
+
+      if (!isBoundsInNswLidarCoverage(activeMap.getBounds())) {
+        contourAbortRef.current?.abort();
+        contourAbortRef.current = null;
+        activeGroup.clearLayers();
+        setNearshoreContourStatus('out-of-bounds');
         return;
       }
 
@@ -717,7 +825,6 @@ export default function MapCanvas() {
           const paneName = 'spearchart-pane-nearshore-contours';
           for (const band of bands) {
             for (const latlngs of band.polylines) {
-              // Dark halo casing for crisp legibility over imagery & DEM
               L.polyline(latlngs, {
                 color: '#020617',
                 weight: band.spec.weight + 2.2,
@@ -726,7 +833,6 @@ export default function MapCanvas() {
                 pane: paneName,
               }).addTo(activeGroup);
 
-              // High-contrast colored depth contour
               L.polyline(latlngs, {
                 color: band.spec.color,
                 weight: band.spec.weight,
@@ -736,7 +842,6 @@ export default function MapCanvas() {
               }).addTo(activeGroup);
             }
 
-            // Depth numeric pill labels (5m, 10m, 15m, 20m, 30m)
             for (const pos of band.labels) {
               L.marker([pos.lat, pos.lng], {
                 icon: L.divIcon({
@@ -763,7 +868,7 @@ export default function MapCanvas() {
     if (immediate) {
       run();
     } else {
-      contourDebounceRef.current = window.setTimeout(run, 320);
+      contourDebounceRef.current = window.setTimeout(run, NEARSHORE_CONTOUR_DEBOUNCE_MS);
     }
   }, []);
 
@@ -936,7 +1041,6 @@ export default function MapCanvas() {
     const targetZoom = Math.max(map.getZoom(), 15);
     map.flyTo([wp.lat, wp.lng], targetZoom, { duration: 1.0 });
 
-    // On mobile, close bottom sheet so user sees the marker immediately
     if (typeof window !== 'undefined' && window.innerWidth < 768) {
       setDrawerOpen(false);
     }
@@ -953,7 +1057,7 @@ export default function MapCanvas() {
 
   const handleSelectBasemap = useCallback(
     (nextBasemapId: string) => {
-      if (nextBasemapId === activeBasemapId) return;
+      if (nextBasemapId === activeBasemapIdRef.current) return;
       const basemaps = MARINE_LAYERS.filter((l) => l.category === 'basemap');
       for (const bm of basemaps) {
         if (bm.id !== nextBasemapId) {
@@ -965,11 +1069,12 @@ export default function MapCanvas() {
       const target = basemaps.find((b) => b.id === nextBasemapId);
       if (target) {
         desiredVisibleRef.current.add(nextBasemapId);
+        activeBasemapIdRef.current = nextBasemapId;
         setActiveBasemapId(nextBasemapId);
         mountLayerByConfig(target);
       }
     },
-    [activeBasemapId, mountLayerByConfig, patchLayerState, unmountLayerById]
+    [mountLayerByConfig, patchLayerState, unmountLayerById]
   );
 
   const handleToggleLayer = useCallback(
@@ -988,6 +1093,112 @@ export default function MapCanvas() {
     [mountLayerByConfig, patchLayerState, unmountLayerById]
   );
 
+  // Smart state layer switcher (used by Quick Region buttons & Place Search cross-state jumps)
+  const activateStateLayers = useCallback(
+    (state: 'nsw' | 'qld') => {
+      const targetBasemap = state === 'qld' ? 'qld_imagery' : 'nsw_imagery';
+      handleSelectBasemap(targetBasemap);
+
+      const idsToDisable = state === 'qld' ? NSW_MANAGED_OVERLAY_IDS : QLD_MANAGED_OVERLAY_IDS;
+      const idsToEnable = state === 'qld' ? QLD_DEFAULT_OVERLAY_IDS : NSW_DEFAULT_OVERLAY_IDS;
+
+      for (const id of idsToDisable) {
+        if (desiredVisibleRef.current.has(id)) {
+          handleToggleLayer(id, false);
+        }
+      }
+      for (const id of idsToEnable) {
+        const config = MARINE_LAYERS.find((l) => l.id === id);
+        if (!config) continue;
+        desiredVisibleRef.current.add(id);
+        mountLayerByConfig(config);
+      }
+    },
+    [handleSelectBasemap, handleToggleLayer, mountLayerByConfig]
+  );
+
+  const handleSelectRegion = useCallback(
+    (preset: RegionPreset) => {
+      const map = mapRef.current;
+      setActiveRegionId(preset.id);
+      handleCloseInspector();
+      if (map) {
+        navigateMap(map, preset.center[0], preset.center[1], preset.zoom);
+      }
+      activateStateLayers(preset.state);
+    },
+    [activateStateLayers, handleCloseInspector]
+  );
+
+  const handleSelectSearchResult = useCallback(
+    (result: PlaceSearchResult) => {
+      const map = mapRef.current;
+      if (!map) return;
+
+      // Compute appropriate zoom based on Nominatim bounding box span
+      let targetZoom = 13;
+      if (result.boundingBox) {
+        const [south, north, west, east] = result.boundingBox;
+        const span = Math.max(Math.abs(north - south), Math.abs(east - west));
+        if (span > 0.4) targetZoom = 10;
+        else if (span > 0.15) targetZoom = 11;
+        else if (span > 0.05) targetZoom = 12;
+        else if (span > 0.015) targetZoom = 13;
+        else targetZoom = 14;
+      }
+
+      navigateMap(map, result.lat, result.lng, targetZoom);
+      setActiveRegionId('');
+
+      // Smart-switch state basemap & overlays if searching across NSW <-> QLD
+      const inQld =
+        isPointInGeoBounds(result.lat, result.lng, QLD_STATE_BOUNDS) &&
+        !isPointInGeoBounds(result.lat, result.lng, NSW_STATE_BOUNDS);
+      const inNsw =
+        isPointInGeoBounds(result.lat, result.lng, NSW_STATE_BOUNDS) &&
+        !isPointInGeoBounds(result.lat, result.lng, QLD_STATE_BOUNDS);
+
+      if (inQld && activeBasemapIdRef.current === 'nsw_imagery') {
+        activateStateLayers('qld');
+      } else if (inNsw && activeBasemapIdRef.current === 'qld_imagery') {
+        activateStateLayers('nsw');
+      }
+
+      // Render temporary pulsing highlight marker + tooltip
+      if (searchMarkerTimerRef.current !== null) {
+        window.clearTimeout(searchMarkerTimerRef.current);
+        searchMarkerTimerRef.current = null;
+      }
+      if (searchMarkerRef.current) {
+        map.removeLayer(searchMarkerRef.current);
+        searchMarkerRef.current = null;
+      }
+
+      const marker = L.marker([result.lat, result.lng], {
+        icon: createSearchHighlightIcon(),
+        interactive: false,
+        zIndexOffset: 620,
+      })
+        .bindTooltip(escapeHtml(result.shortName), {
+          permanent: true,
+          direction: 'top',
+          offset: [0, -16],
+          className: 'spearchart-search-tooltip',
+        })
+        .addTo(map);
+
+      searchMarkerRef.current = marker;
+      searchMarkerTimerRef.current = window.setTimeout(() => {
+        if (searchMarkerRef.current && mapRef.current) {
+          mapRef.current.removeLayer(searchMarkerRef.current);
+          searchMarkerRef.current = null;
+        }
+        searchMarkerTimerRef.current = null;
+      }, 15000);
+    },
+    [activateStateLayers]
+  );
+
   const handleChangeOpacity = useCallback(
     (layerId: string, opacity: number) => {
       const clamped = Math.max(0, Math.min(1, opacity));
@@ -995,8 +1206,18 @@ export default function MapCanvas() {
       patchLayerState(layerId, { opacity: clamped });
 
       const mounted = mountedLayersRef.current.get(layerId);
-      if (
-        mounted &&
+      if (!mounted) return;
+
+      if (mounted instanceof L.LayerGroup) {
+        mounted.eachLayer((child) => {
+          if (
+            'setOpacity' in child &&
+            typeof (child as L.TileLayer).setOpacity === 'function'
+          ) {
+            (child as L.TileLayer).setOpacity(clamped);
+          }
+        });
+      } else if (
         'setOpacity' in mounted &&
         typeof (mounted as L.TileLayer).setOpacity === 'function'
       ) {
@@ -1075,10 +1296,17 @@ export default function MapCanvas() {
         east: b.getEast(),
         west: b.getWest(),
       });
+      // Update out-of-bounds layers cleanly to idle instead of stale loading indicators
+      for (const config of MARINE_LAYERS) {
+        if (!desiredVisibleRef.current.has(config.id) || !config.bounds) continue;
+        if (!isLayerInMapBounds(config, map)) {
+          patchLayerState(config.id, { status: 'idle' });
+        }
+      }
       scheduleNearshoreContourRefresh(false);
     };
 
-    // Load offline cache stats FIRST so cached layers immediately bind IndexedDB tiles on mount
+    // Load offline cache stats FIRST so cached layers bind IndexedDB tiles on mount
     getOfflineCacheStats()
       .then((stats) => {
         if (disposedRef.current) return;
@@ -1161,6 +1389,10 @@ export default function MapCanvas() {
         window.clearTimeout(contourDebounceRef.current);
         contourDebounceRef.current = null;
       }
+      if (searchMarkerTimerRef.current !== null) {
+        window.clearTimeout(searchMarkerTimerRef.current);
+        searchMarkerTimerRef.current = null;
+      }
       if (
         gpsWatchIdRef.current !== null &&
         typeof navigator !== 'undefined' &&
@@ -1177,6 +1409,10 @@ export default function MapCanvas() {
         map.removeLayer(probeMarkerRef.current);
         probeMarkerRef.current = null;
       }
+      if (searchMarkerRef.current) {
+        map.removeLayer(searchMarkerRef.current);
+        searchMarkerRef.current = null;
+      }
       contourLayerGroupRef.current?.clearLayers();
       contourLayerGroupRef.current = null;
       waypointLayerGroupRef.current?.clearLayers();
@@ -1188,6 +1424,9 @@ export default function MapCanvas() {
       gpsLayerGroupRef.current = null;
       mountedLayers.forEach((layer) => {
         layer.off();
+        if (layer instanceof L.LayerGroup) {
+          layer.eachLayer((child) => child.off());
+        }
         map.removeLayer(layer);
       });
       mountedLayers.clear();
@@ -1198,6 +1437,7 @@ export default function MapCanvas() {
   }, [
     handlePointInspect,
     mountLayerByConfig,
+    patchLayerState,
     refreshWaypoints,
     renderMeasureGraphics,
     scheduleNearshoreContourRefresh,
@@ -1214,7 +1454,7 @@ export default function MapCanvas() {
         aria-label="SpearChart 海洋渔猎地图"
       />
 
-      {/* Phase 3 & 4: Floating Mode & Offline Pack Toolbar */}
+      {/* Phase 3, 4 & 6: Floating Mode, Place Search & Offline Pack Toolbar */}
       <MapToolbar
         mode={mode}
         waypointCount={waypoints.length}
@@ -1234,15 +1474,18 @@ export default function MapCanvas() {
         onUndoMeasurePoint={handleUndoMeasurePoint}
         onFinishMeasure={handleFinishMeasure}
         onClearMeasure={handleClearMeasure}
+        onSelectSearchResult={handleSelectSearchResult}
       />
 
-      {/* Phase 2, 4 & 5: Collapsible Layer Control Panel (Bottom Sheet on mobile) */}
+      {/* Phase 2, 4, 5 & 6: Collapsible Layer Control Panel + Quick Region Switcher */}
       <LayerControlPanel
         viewport={viewport}
+        activeRegionId={activeRegionId}
         activeBasemapId={activeBasemapId}
         layerStates={layerStates}
         nearshoreContoursEnabled={nearshoreContoursEnabled}
         nearshoreContourStatus={nearshoreContourStatus}
+        onSelectRegion={handleSelectRegion}
         onToggleNearshoreContours={handleToggleNearshoreContours}
         onSelectBasemap={handleSelectBasemap}
         onToggleLayer={handleToggleLayer}
@@ -1296,7 +1539,7 @@ export default function MapCanvas() {
         </button>
       </div>
 
-      {/* Phase 2 & 5: Floating Point Inspector Card (Bottom Sheet on mobile) */}
+      {/* Phase 2, 5 & 6: Floating Point Inspector Card (Bottom Sheet on mobile) */}
       {inspectTarget && !drawerOpen && (
         <PointInspectorCard
           target={inspectTarget}
@@ -1313,7 +1556,7 @@ export default function MapCanvas() {
               suggestedDepthM: inspectResult?.bathymetry.depthM ?? null,
               suggestedHabitat:
                 inspectResult?.habitat.habitatLabel ??
-                (inspectResult?.reef.isReef ? '岩礁 (Reef)' : ''),
+                (inspectResult?.reef.isReef ? inspectResult.reef.reefClass || '岩礁 (Reef)' : ''),
             });
           }}
           onClose={handleCloseInspector}
@@ -1366,7 +1609,7 @@ export default function MapCanvas() {
         <div className="flex items-center justify-center gap-1.5 rounded-lg border border-amber-500/30 bg-slate-950/85 px-2.5 py-1 text-[10px] text-amber-200/90 shadow-lg backdrop-blur-md md:px-3 md:py-1.5 md:text-[11px]">
           <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-amber-400" />
           <span className="truncate">
-            水深与保护区图层仅供渔猎规划参考，不可用于船只导航；下水前请以 NSW FishSmart 最新法规为准。
+            水深与保护区图层仅供渔猎规划参考，不可用于船只导航；下水前请以 NSW FishSmart / QLD Fishing 2.0 最新法规为准。
           </span>
         </div>
       </div>
